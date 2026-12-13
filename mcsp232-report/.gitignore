@@ -1,0 +1,5 @@
+build/__pycache__/
+build/state.json
+build/figfiles.json
+build/claims_scan.txt
+build/snippets/__pycache__/
