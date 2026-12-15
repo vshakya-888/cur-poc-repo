@@ -5,8 +5,9 @@ import fitz
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 PRIVATE = os.environ.get("PRIVATE_SCANS") == "1"      # build with the scanned originals (kept out of git)
-OUT = os.path.join(ROOT, "output_private" if PRIVATE else "output")
-STATE = os.path.join(HERE, "state_private.json" if PRIVATE else "state.json")
+REDACTED = os.environ.get("SCAN_SET") == "redacted"   # build with redacted scans (contact details and identity proof removed)
+OUT = os.path.join(ROOT, "output_private" if PRIVATE else ("output_submission" if REDACTED else "output"))
+STATE = os.path.join(HERE, "state_private.json" if PRIVATE else ("state_redacted.json" if REDACTED else "state.json"))
 sys.path.insert(0, HERE)
 
 TITLE = "Intelligent Resume Screening and Job Recommendation System"

@@ -33,3 +33,8 @@ python3 verify.py && python3 verify2.py && python3 verify_fidelity.py && python3
 
 `build/c_*.py` hold the chapter text, `build/snippets/` the reference code and SQL printed in Chapter 4,
 `diagrams/` the generated figures.
+
+
+## Submission copy
+
+`output_submission/` holds the report with the supplied signed originals inserted (proforma, approval letter, guide CV, Certificate of Originality). Contact details and addresses are blacked out and the guide's identity proof is left as a marked page, because this repository is public. Insert the identity proof (and, if preferred, the unredacted originals) in Word before printing.

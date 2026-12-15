@@ -6,3 +6,4 @@ build/snippets/__pycache__/
 private_scans/
 output_private/
 build/state_private.json
+build/state_redacted.json

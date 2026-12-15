@@ -17,12 +17,13 @@ GUIDE = "Nikhil Chavva"
 YEAR = "2026"
 
 
-SCANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "private_scans")
+SCANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                     "redacted_scans" if os.environ.get("SCAN_SET") == "redacted" else "private_scans")
 
 
 def scan(name):
     """Path of a scanned original, or None (the public build contains no scans)."""
-    if os.environ.get("PRIVATE_SCANS") != "1":
+    if os.environ.get("PRIVATE_SCANS") != "1" and os.environ.get("SCAN_SET") != "redacted":
         return None
     p = os.path.join(SCANS, name)
     return p if os.path.exists(p) else None
@@ -95,7 +96,12 @@ def proforma_pages(d):
     if scan("guide_cv.jpg"):
         scan_page(d, "guide_cv.jpg", 14.4)
         d.d.add_page_break()
-        scan_page(d, "guide_id.jpg", 15.8, "Proof of identity of the project guide")
+        if scan("guide_id.jpg"):
+            scan_page(d, "guide_id.jpg", 15.8, "Proof of identity of the project guide")
+        else:
+            d.p("Proof of identity of the project guide", size=11, bold=True)
+            d.spacer(40)
+            d.p("[ Insert certified copy of the guide’s proof of identity ]", align="center", size=13, bold=True)
     else:
         d.p("The bio-data of the project guide, bearing the guide’s signature and date, with a certified copy of the guide’s proof of identity, is bound on this page.", size=12)
         d.spacer(40)
