@@ -21,7 +21,7 @@ def items(doc):
     return out
 
 def run():
-    syn = Document(SYN); rep = Document(glob.glob(os.path.join(HERE, "../output/MCSP232_Project_Report*.docx"))[0])
+    syn = Document(SYN); rep = Document(glob.glob(os.path.join(HERE, "..", os.environ.get("REPORT_OUT", "output"), "MCSP232_Project_Report*.docx"))[0])
     s_items = items(syn)
     r_text = "\n".join(items(rep))
     norm = lambda s: re.sub(r"\s+", " ", s.replace("•", "").replace("\u00a0", " ")).strip()

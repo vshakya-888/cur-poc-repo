@@ -17,6 +17,27 @@ GUIDE = "Nikhil Chavva"
 YEAR = "2026"
 
 
+SCANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "private_scans")
+
+
+def scan(name):
+    """Path of a scanned original, or None (the public build contains no scans)."""
+    if os.environ.get("PRIVATE_SCANS") != "1":
+        return None
+    p = os.path.join(SCANS, name)
+    return p if os.path.exists(p) else None
+
+
+def scan_page(d, name, width_cm, caption=None):
+    """Insert a scanned original, centred, optionally preceded by a bold caption line."""
+    path = scan(name)
+    if caption:
+        d.p(caption, size=11, bold=True, space_after=4, align="left", keep_next=True)
+    par = d.d.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    par.paragraph_format.space_after = Pt(0)
+    par.add_run().add_picture(path, width=Cm(width_cm))
+
+
 def cover(d):
     """Front page in the layout of Section XI (Sample Cover Page) of the IGNOU MCSP-232 guidelines."""
     from docx.oxml import OxmlElement
@@ -60,15 +81,25 @@ def cover(d):
 # ------------------------------------------------------------------ Part A
 def proforma_pages(d):
     d.front("Approved Project Proforma and Proposal Approval")
-    d.p("The original Proforma for Approval of MCA Project Proposal (MCSP-232), signed by the student and the project guide and endorsed by the Regional Centre, together with the Regional Centre’s approval of the proposal, is bound on this page.", size=12)
-    d.p("**Title of the project as approved:** " + TITLE, size=12)
-    d.p("**Programme:** Master of Computer Applications (MCA_NEW)     **Course:** MCSP-232", size=12)
-    d.spacer(40)
-    d.p("[ Insert original approved proforma and approval letter ]", align="center", size=13, bold=True)
+    if scan("proforma.jpg"):
+        scan_page(d, "proforma.jpg", 14.6)
+        d.d.add_page_break()
+        scan_page(d, "approval_letter.jpg", 14.4, "Approval of the synopsis by the Regional Centre")
+    else:
+        d.p("The original Proforma for Approval of MCA Project Proposal (MCSP-232), signed by the student and the project guide and endorsed by the Regional Centre, together with the Regional Centre’s approval of the proposal, is bound on this page.", size=12)
+        d.p("**Title of the project as approved:** " + TITLE, size=12)
+        d.p("**Programme:** Master of Computer Applications (MCA_NEW)     **Course:** MCSP-232", size=12)
+        d.spacer(40)
+        d.p("[ Insert original approved proforma and approval letter ]", align="center", size=13, bold=True)
     d.front("Bio-data of the Project Guide")
-    d.p("The bio-data of the project guide, bearing the guide’s signature and date, with a certified copy of the guide’s proof of identity, is bound on this page.", size=12)
-    d.spacer(40)
-    d.p("[ Insert signed bio-data of the project guide ]", align="center", size=13, bold=True)
+    if scan("guide_cv.jpg"):
+        scan_page(d, "guide_cv.jpg", 14.4)
+        d.d.add_page_break()
+        scan_page(d, "guide_id.jpg", 15.8, "Proof of identity of the project guide")
+    else:
+        d.p("The bio-data of the project guide, bearing the guide’s signature and date, with a certified copy of the guide’s proof of identity, is bound on this page.", size=12)
+        d.spacer(40)
+        d.p("[ Insert signed bio-data of the project guide ]", align="center", size=13, bold=True)
 
 
 def synopsis(d):
@@ -146,6 +177,13 @@ def synopsis(d):
 # ------------------------------------------------------------------ Part B
 def certificate(d):
     d.front("Certificate of Originality")
+    if scan("certificate.jpg"):
+        scan_page(d, "certificate.jpg", 14.0)
+        return
+    _certificate_form(d)
+
+
+def _certificate_form(d):
     d.p("This is to certify that the project report titled **" + TITLE + "** submitted to Indira Gandhi National Open University in partial fulfilment of the requirement for the award of the degree of **MASTER OF COMPUTER APPLICATIONS**, is an authentic and original work carried out by Mr. " + STUDENT + " with Enrolment No. " + ENROL + " under my guidance.", size=12.5)
     d.p("The matter embodied in this project is genuine work done by the student and has not been submitted whether to this University or to any other University / Institute for the fulfilment of the requirements of any course of study.", size=12.5, space_after=30)
     t = d.d.add_table(rows=1, cols=2)
@@ -161,21 +199,6 @@ def certificate(d):
             p = c.paragraphs[0] if i == 0 else c.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             d.runs(p, ln, size=11.5)
-
-
-def declaration(d):
-    d.front("Declaration by the Student")
-    d.p("I, " + STUDENT + ", Enrolment No. " + ENROL + ", a student of the Master of Computer Applications (MCA_NEW) programme of Indira Gandhi National Open University, hereby declare that:", size=12)
-    d.nl([
-        "the project report titled **" + TITLE + "** is my own work, prepared under the guidance of " + GUIDE + ";",
-        "all books, papers, software libraries, datasets and web resources that I have used are acknowledged in the Bibliography, and third-party code or data, where used, is identified;",
-        "no result, figure or measurement in this report has been copied from another source or invented, and the report states plainly which parts describe proposed design and which describe implemented and verified work (Sec. 1.9);",
-        "no personal data of real individuals has been used without their consent; and",
-        "this report has not been submitted, in whole or in part, to this or any other University or Institute for any other course or award.",
-    ], size=12, fmt="({})")
-    d.spacer(14)
-    d.p("Place: ……………………………                                                     Signature: ……………………………", size=12, align="left")
-    d.p("Date: ………………………………                                                     Name: " + STUDENT, size=12, align="left")
 
 
 def acknowledgement(d):

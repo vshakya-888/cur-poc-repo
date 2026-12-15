@@ -5,7 +5,7 @@ from docx import Document
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "output")
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", os.environ.get("REPORT_OUT", "output"))
 base = "MCSP232_Project_Report_Intelligent_Resume_Screening_and_Job_Recommendation_System"
 docx = Document(os.path.join(OUT, base + ".docx"))
 pdf = fitz.open(os.path.join(OUT, base + ".pdf"))
@@ -34,7 +34,7 @@ cov = sum(min(c, pw.get(w, 0)) for w, c in dw.items()) / sum(dw.values())
 print(f"token coverage of DOCX text inside PDF: {cov:.4f}")
 
 # TOC check: compare printed TOC numbers with measured pages
-st = json.load(open(os.path.join(HERE, "state.json")))
+st = json.load(open(os.path.join(HERE, os.environ.get("STATE_FILE", "state.json"))))
 toc_pages = [p.get_text() for p in pdf][:50]
 tocblob = "\n".join(toc_pages)
 bad = 0; checked = 0

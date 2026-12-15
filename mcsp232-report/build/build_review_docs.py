@@ -102,7 +102,12 @@ sections = [
         "Removed the Declaration by the Student: it is not required by the IGNOU guidelines.",
         "Fixed the experience formula in Appendix C; corrected the S-table so that the synopsis inconsistencies are stated neutrally.",
     ]),
-    ("E. Consistency and presentation", [
+    ("E. Originals supplied by the student (submission copy)", [
+        "Inserted the scans of the signed proforma and approval letter (Part A), the guide’s CV and identity proof (Part A; the identity-proof scan was rotated upright), and the signed Certificate of Originality (front matter). The student ID card was not inserted because the guidelines do not require it.",
+        "The scans contain personal data (including the guide’s Aadhaar number), so they were built into a separate copy that is not committed to the repository.",
+        "The approval letter strikes out the “modifications recommended” option, which closes the open question about reformulation suggestions.",
+    ]),
+    ("F. Consistency and presentation", [
         "Re-checked every “Sec.” and Chapter cross-reference, figure and table reference, the contents (88 level 1–2 entries compared with the PDF), the lists of figures and tables, spelling, and pages with little content.",
         "Chapter 6: “dependency audit before submission” changed to “before release”.",
     ]),
@@ -131,7 +136,7 @@ rows = [
     ["11", "**Consent and retention.** A consent notice at registration and retention of 12 months (audit log 24 months) are proposed; the synopsis states no such policy.", "Sec. 6.7; R-23"],
     ["12", "**Proposed numeric targets.** NFR-1 to NFR-3 (≤ 5 s, ≤ 15 s, ≤ 3 s), the coverage target (80 %), and the evaluation sample size (at least 30 resumes and 5 jobs) are proposals, not approved figures.", "Sec. 2.6.5, 5.3, 5.7"],
     ["13", "**Function-point and productivity assumptions.** The estimate (197 function points; productivities 15, 25, 35 per person-month) is a design-time estimate and indicates that the 14-week plan is very ambitious.", "Sec. 2.5.2"],
-    ["14", "**Approval letter (student to check).** Confirm whether the Regional Centre’s approval contained reformulation suggestions; IGNOU requires them to be incorporated. None is known to the report.", "App. A"],
+    ["14", "**Software list on the proforma.** The proforma lists “Python, HTML, JavaScript, CSS3, Windows 11”; the synopsis and report use a wider stack (Django and DRF, PostgreSQL with pgvector, spaCy, NLTK, scikit-learn, sentence-transformers, Gunicorn and Nginx). Confirm that the Regional Centre treats the proforma entry as a summary and that no further action is needed.", "Part A, p. A-1; Sec. 1.7"],
 ]
 d.tbl(["No.", "Point requiring confirmation", "Where in report"], rows, [1.0, 11.5, 3.5], None, "", size=9.2)
 p2 = os.path.join(OUT, "MCSP232_Guide_Confirmation_Items.docx"); d.save(p2); to_pdf(p2)
@@ -144,9 +149,9 @@ P = lambda s: pg(s)
 rows = [
     # A. contents of the report (VI.1)
     ("A", "Report contents (Section VI.1)", None, None, None),
-    ("A1", "Original approved proforma and project proposal", "Part A, p. A-1; synopsis reproduced pp. A-3 onward", CONF, "Original is to be bound by the student (handled separately). The reproduced synopsis is unchanged: all 417 text items match the original, in order."),
-    ("A2", "Guide bio-data with signature and date; certified ID proof", "Part A, p. A-2", CONF, "Student and guide to insert (handled separately)."),
-    ("A3", "Certificate of Originality in the prescribed format", "Front matter, p. i", CONF, "Handled separately by the student; not edited in this revision."),
+    ("A1", "Original approved proforma and project proposal; approval of the synopsis", "Part A: proforma A-1, approval letter A-2; synopsis from A-5", OK, "Scans of the originals are inserted in the submission copy (the copy in the repository carries marked blank pages instead, because the scans hold personal data). The approval letter (10/08/26) ticks “approved”. The reproduced synopsis is unchanged: all 417 text items match the original, in order."),
+    ("A2", "Guide bio-data with signature and date; certified ID proof", "Part A: bio-data A-3, identity proof A-4", CONF, "The CV is signed and dated by the guide (15/12/2026). IGNOU asks for a certified copy of the identity proof; the scan is signed and dated by the guide (self-attested). Confirm that this is acceptable to the Regional Centre."),
+    ("A3", "Certificate of Originality in the prescribed format", "Front matter, p. i", OK, "Signed and dated original inserted as a scan; title, name, enrolment number and dates agree with the report."),
     ("A4", "Project documentation, about 100–125 pages excluding coding", "Chapters 1–8, back matter", OK, f"Body is {n_body} printed pages; {n_body - n_ch4} excluding Chapter 4. Length only: completeness of evidence is assessed in B15–B24."),
     ("A5", "CD with executable files on the last page", "Last page, " + P("Compact Disc"), FIX, "No application exists, so no executable CD can be prepared; the page carries only the attachment marker."),
     # B. documentation topics (VI.2)
@@ -183,10 +188,10 @@ rows = [
     ("C1", "Single line spacing, A4, one side only", "Whole report", OK, "Single spacing, A4; print single-sided."),
     ("C2", "All pages, tables and figures numbered; tables and figures titled", "Whole report", OK, f"Pages A-n, i–{ROMAN[n_roman]}, 1–{n_body}; 30 figures and {len(st['tabs'])} tables captioned; lists generated; references resolve."),
     ("C3", "Project title identical throughout (VI.5, VI.10)", "Cover, headers, body", OK, f"{n_title} body occurrences, no variant found; in every page header."),
-    ("C4", "Guide’s signature in certificate matches proforma (VI.5)", "Certificate", CONF, "Student and guide (handled separately)."),
+    ("C4", "Guide’s signature in certificate matches proforma (VI.5)", "Certificate; proforma", CONF, "Cannot be verified from scans; compare the two signatures yourself (the proforma signature is partly under the evaluator’s stamp)."),
     ("C5", "Latest versions of software (V, VIII)", P("1.7"), CONF, "Django 5.2 LTS used; 6.x exists (guide item 8)."),
     ("C6", "Project must include software development (III)", "–", FIX, "The application has not been developed."),
-    ("C7", "Incorporate reformulation suggestions of the approval (II, V)", "App. A", CONF, "Approval letter is held by the student (guide item 14)."),
+    ("C7", "Incorporate reformulation suggestions of the approval (II, V)", "App. A; Part A, p. A-2", OK, "The approval letter ticks approval only and strikes out the option of recommended modifications; the proforma’s reformulation box holds only an office annotation, no suggestion."),
     ("C8", "One bound original with CD; identical copy retained; posting instructions (VI.6–7)", "–", CONF, "Student action."),
     ("C9", "Student involved in every phase (VI.11)", "–", CONF, "Student’s responsibility; the report cannot attest to it."),
     # D. instructions on fidelity

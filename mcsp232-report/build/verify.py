@@ -3,10 +3,10 @@ import json, os, re, sys, collections
 import fitz
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "output")
+OUT = os.path.join(HERE, "..", os.environ.get("REPORT_OUT", "output"))
 pdf = [f for f in os.listdir(OUT) if f.endswith(".pdf") and f.startswith("MCSP232_Project_Report")][0]
 doc = fitz.open(os.path.join(OUT, pdf))
-state = json.load(open(os.path.join(HERE, "state.json")))
+state = json.load(open(os.path.join(HERE, os.environ.get("STATE_FILE", "state.json"))))
 problems = []
 
 texts = [p.get_text() for p in doc]
