@@ -127,6 +127,7 @@ CREATE TABLE system_config (
 );
 
 -- indexes (Sec. 3.4.6)
+CREATE UNIQUE INDEX ux_skill_name_ci ON skill (lower(skill_name));   -- skill names unique ignoring case
 CREATE INDEX ix_job_status          ON job (status);
 CREATE INDEX ix_job_recruiter       ON job (recruiter_id);
 CREATE INDEX ix_application_ranking ON application (job_id, match_score DESC);
@@ -140,7 +141,7 @@ CREATE INDEX ix_audit_user          ON audit_log (user_id);
 CREATE INDEX ix_job_embedding_hnsw  ON job USING hnsw (embedding vector_cosine_ops)
     WITH (m = 16, ef_construction = 64) WHERE status = 'open';
 
--- initial configuration (w2 is always 1 - w1)
+-- initial configuration (w2 is always 1 - w1; w1 = 0.50 is an assumed, uncalibrated starting value)
 INSERT INTO system_config (config_key, config_value) VALUES
     ('w1', '0.50'),
     ('embedding_model', 'sentence-transformers/all-MiniLM-L6-v2'),

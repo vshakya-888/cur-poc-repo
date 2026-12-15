@@ -59,14 +59,14 @@ def run(d):
     d.h3("Operational feasibility")
     d.p("The three user groups perform tasks they already do (uploading a resume, posting a job, reviewing applicants). The interface is a standard responsive web application and needs no training beyond brief on-screen guidance. The recruiter retains the decision; the system supplies a ranked, explained list, which fits existing hiring practice.")
     d.h3("Schedule feasibility")
-    d.p("The critical path of the approved plan is 17 weeks (Sec. 2.5.4) within a six-month (about 26-week) project window, leaving roughly nine weeks of contingency. Function-point sizing (Sec. 2.5.2) indicates that the plan is ambitious for one developer, which is why scope-control measures are defined.")
+    d.p("The approved synopsis plans the project over about 14 weeks (Sec. 2.5.3), within a six-month (about 26-week) project window, leaving roughly twelve weeks of contingency. Read strictly as finish-to-start dependencies, the synopsis PERT table gives 17 weeks (Sec. 2.5.4), which still fits the window with about nine weeks to spare. Function-point sizing (Sec. 2.5.2) indicates that the plan is ambitious for one developer, which is why scope-control measures are defined.")
     d.h3("Legal, ethical and social feasibility")
     d.p("Resumes contain personal data. In India, the processing of digital personal data is governed by the Digital Personal Data Protection Act, 2023 {cite:dpdp}. The design therefore (i) collects data only for the stated purpose, (ii) records the candidate’s consent at registration, (iii) lets a candidate delete a resume, and (iv) limits access by role. To limit discrimination risk, the text that is vectorised excludes the candidate’s name, contact details, photograph and demographic fields (Sec. 3.5.12), and the score is advisory. Testing will use synthetic or consented resumes only. These measures reduce, but do not remove, ethical risk (Sec. 8.1).")
     d.tbl(["Dimension", "Assessment", "Verdict"], [
         ["Technical", "Proven open-source stack; runs on minimum hardware; parsing quality is the main risk.", "Feasible"],
         ["Economic", "No licence cost; notional labour cost only.", "Feasible"],
         ["Operational", "Familiar workflows; recruiter remains decision maker.", "Feasible"],
-        ["Schedule", "17-week critical path in a ~26-week window; sizing shows effort pressure.", "Feasible with scope control"],
+        ["Schedule", "About 14 weeks in the approved Gantt chart (17 weeks if the PERT dependencies are read strictly) within a ~26-week window; sizing shows effort pressure.", "Feasible with scope control"],
         ["Legal / ethical", "Consent, purpose limitation, role-restricted access, synthetic test data, blind scoring text.", "Feasible with safeguards"],
     ], [3.0, 10.0, 3.0], "feasible", "Feasibility summary", size=9.5)
 
@@ -119,22 +119,22 @@ def run(d):
         ["7", "End-user efficiency", "3", "14", "Facilitate change", "3"],
         ["", "", "", "", "**Total degree of influence (TDI)**", "**39**"],
     ], [0.9, 5.2, 1.5, 0.9, 5.7, 1.8], "gsc", "General system characteristic ratings", size=9, align=["center", "left", "center", "center", "left", "center"])
-    d.p("Effort follows from size and productivity. Because no measured productivity exists for this developer, three assumed productivity values are shown, and the productivity that the plan implicitly requires is computed ({tab:effort}). The IGNOU guidelines treat the project as six human-months per student {cite:ignou}; the synopsis schedule of 17 weeks corresponds to about 3.9 person-months (17 ÷ 4.35 weeks per month).")
+    d.p("Effort follows from size and productivity. Because no measured productivity exists for this developer, three assumed productivity values are shown, and the productivity that the approved schedule implicitly requires is computed ({tab:effort}). The IGNOU guidelines treat the project as six human-months per student {cite:ignou}; the approved schedule of about 14 weeks corresponds to about 3.2 person-months (14 ÷ 4.35 weeks per month).")
     d.tbl(["Basis", "Productivity (FP / person-month)", "Effort (person-months)", "Remark"], [
         ["Assumed – low", "15", "197 ÷ 15 = 13.1", "Conservative; typical of new teams"],
         ["Assumed – medium", "25", "197 ÷ 25 = 7.9", "Moderate framework reuse"],
         ["Assumed – high", "35", "197 ÷ 35 = 5.6", "Heavy reuse of Django admin, DRF, pre-trained models"],
         ["Required by 6-month budget (IGNOU)", "197 ÷ 6 = 32.8", "6.0", "Only achievable with high reuse"],
-        ["Required by 17-week plan (synopsis)", "197 ÷ 3.9 = 50.5", "3.9", "Very ambitious"],
+        ["Required by the approved 14-week schedule", "197 ÷ 3.2 = 61.6", "3.2", "Very ambitious"],
     ], [4.4, 4.0, 3.6, 4.0], "effort", "Effort scenarios (productivity values are assumptions, not measurements)", size=9.5)
-    d.callout("info", "Interpretation.", "The sizing shows that the 17-week critical path assumes high reuse of framework features (Django authentication and admin, DRF serialisers, a pre-trained embedding model). It also shows that little slack exists inside the plan, but about nine weeks of calendar contingency remain in the six-month window. To protect the objectives O1–O9, the following scope controls apply: (a) Module 8 uses Django admin for the skill master and user list; (b) recommendations use an exact cosine scan first, and the HNSW index is added only if timing requires it; (c) CSV export precedes PDF export; (d) the TF-IDF backend is built after the embedding backend. None of these removes an approved objective.")
+    d.callout("info", "Interpretation.", "The sizing shows that the approved 14-week schedule assumes high reuse of framework features (Django authentication and admin, DRF serialisers, a pre-trained embedding model). It also shows that little slack exists inside the plan, but about twelve weeks of calendar contingency remain in the six-month window. To protect the objectives O1–O9, the following scope controls apply: (a) Module 8 uses Django admin for the skill master and user list; (b) recommendations use an exact cosine scan first, and the HNSW index is added only if timing requires it; (c) CSV export precedes PDF export; (d) the TF-IDF backend is built after the embedding backend. None of these removes an approved objective.")
     d.p("**Notional cost.** Notional development cost = effort (person-months) × loaded monthly rate. With the six-month IGNOU budget the cost is 6 × the chosen monthly rate and therefore scales linearly with the rate adopted. Software licence cost is zero because all software is open source; hardware is the developer’s existing machine; hosting is optional.")
 
     d.h3("Gantt chart")
-    d.p("{fig:gantt} shows the planned schedule with the durations and dependencies of the synopsis’s PERT table. Each activity starts when its predecessors finish. Times are relative (weeks from the project start). The chart is printed on the landscape page that follows the critical-path table.")
+    d.p("{fig:gantt} redraws the Gantt chart of the approved synopsis (Section 5.5, Figure 5.1). The start times are those drawn in the synopsis chart, the durations are those of its PERT table, and the schedule ends at week 14, as the synopsis states (“approximately fourteen weeks”). Times are relative weeks from the project start. This is the schedule adopted by this report. The chart is printed on the landscape page that follows {tab:overlap}.")
 
     d.h3("PERT / CPM network")
-    d.p("The PERT network ({fig:pert}) is an activity-on-arrow diagram built from the same table {cite:pert, cpm}. Event times are computed by a forward pass (earliest time TE) and a backward pass (latest time TL). {tab:cpm} lists the activity-level times. Every activity has zero total float, so all nine activities lie on a critical path; activities F and G are parallel and equal in length, producing two critical paths of 17 weeks.")
+    d.p("The synopsis PERT table lists, for each activity, its predecessors and duration. {tab:cpm} gives the critical-path times obtained when every dependency is read strictly, that is, an activity starts only when all its predecessors have finished {cite:pert, cpm}; {fig:pert} is the corresponding network. The forward pass gives 17 weeks, and activities F and G, which are parallel and equal in length, produce two critical paths (A–B–C–D–E–F–H–I and A–B–C–D–E–G–H–I).")
     d.tbl(["Act.", "Description", "Predecessors", "Duration (wk)", "ES", "EF", "LS", "LF", "Float"], [
         ["A", "Requirement analysis and literature review", "–", "2.0", "0.0", "2.0", "0.0", "2.0", "0"],
         ["B", "System design (DFD, ER, UI)", "A", "2.0", "2.0", "4.0", "2.0", "4.0", "0"],
@@ -145,17 +145,29 @@ def run(d):
         ["G", "Application tracking and reports", "E", "2.0", "11.5", "13.5", "11.5", "13.5", "0"],
         ["H", "Integration and system testing", "F, G", "2.0", "13.5", "15.5", "13.5", "15.5", "0"],
         ["I", "Documentation and report preparation", "H", "1.5", "15.5", "17.0", "15.5", "17.0", "0"],
-    ], [1.0, 5.2, 2.0, 1.7, 1.1, 1.1, 1.1, 1.1, 1.2], "cpm", "Critical-path computation (ES/EF: forward pass; LS/LF: backward pass; float = LS − ES)", size=9, align=["center", "left", "center", "center", "center", "center", "center", "center", "center"])
+    ], [1.0, 5.2, 2.0, 1.7, 1.1, 1.1, 1.1, 1.1, 1.2], "cpm", "Critical-path times with strict finish-to-start dependencies (ES/EF: forward pass; LS/LF: backward pass; float = LS − ES)", size=9, align=["center", "left", "center", "center", "center", "center", "center", "center", "center"])
+    d.h4("Relation between the Gantt chart and the PERT table")
+    d.p("The approved Gantt chart and the strict reading of the PERT table differ by three weeks (14 weeks against 17). The durations are identical in both; the difference arises because the Gantt chart starts several activities before their predecessors have finished. {tab:overlap} gives the exact figures, measured from the synopsis chart.")
+    d.tbl(["Act.", "Predecessor(s)", "Start in Gantt (wk)", "Predecessor finish in Gantt (wk)", "Overlap (+) or gap (−) with predecessor (wk)"], [
+        ["A", "–", "0.0", "–", "–"],
+        ["B", "A", "2.0", "A: 2.0", "0.0"],
+        ["C", "B", "3.0", "B: 4.0", "+1.0"],
+        ["D", "C", "4.0", "C: 4.5", "+0.5"],
+        ["E", "D", "6.0", "D: 7.0", "+1.0"],
+        ["F", "E", "8.0", "E: 9.0", "+1.0"],
+        ["G", "E", "9.5", "E: 9.0", "−0.5"],
+        ["H", "F, G", "11.0", "F: 10.0;  G: 11.5", "F: −1.0;  G: +0.5"],
+        ["I", "H", "12.5", "H: 13.0", "+0.5"],
+    ], [1.2, 2.6, 3.2, 4.6, 4.4], "overlap", "Overlaps between dependent activities in the approved Gantt chart", size=9, align=["center", "center", "center", "center", "center"])
+    d.p("Along the longest chain of the Gantt chart (A–B–C–D–E–G–H–I) the overlaps net to 1.0 + 0.5 + 1.0 − 0.5 + 0.5 + 0.5 = 3.0 weeks, which is exactly the difference between 17 and 14 weeks. The approved plan is therefore internally consistent only if the PERT predecessors are read as allowing a successor to begin shortly before its predecessor ends (for example, database set-up starting during the last week of design). This report uses the 14-week Gantt chart as its schedule and does not treat 17 weeks as approved. Two points need the project guide’s confirmation (Appendix A, S-1 and S-8): whether the overlaps of {tab:overlap} are intended, and, because the synopsis text says the critical path “runs through … the recommendation engine”, whether that path is meant to run through activity F, since in the approved Gantt chart activity G (modules 6–7, finishing at week 11.5) finishes after F (week 10).")
     d.new_section(landscape=True)
-    d.fig(DG + "gantt.png", "gantt", "Gantt chart of the planned project schedule (17 weeks, finish-to-start dependencies)", 24.0)
-    d.fig(DG + "pert.png", "pert", "PERT / CPM network (activity-on-arrow) with earliest and latest event times", 23.0)
+    d.fig(DG + "gantt.png", "gantt", "Gantt chart of the approved schedule (about 14 weeks), redrawn from the approved synopsis", 24.0)
+    d.fig(DG + "pert.png", "pert", "PERT / CPM network (activity-on-arrow) with strict finish-to-start dependencies", 23.0)
     d.new_section(landscape=False)
-    d.h4("Reconciliation of the synopsis schedule")
-    d.p("The synopsis states “approximately fourteen weeks” and draws a Gantt chart ending at week 14 in which tasks overlap (for example, Module 4 starts at week 6, before Modules 1–3 end at week 7). However, its PERT table lists finish-to-start predecessors whose durations add up to 17 weeks along the critical path. The two cannot both be correct. This report adopts the **dependency-consistent 17-week baseline**, because it follows the stated predecessors. A 14-week variant would be reachable only by fast-tracking (starting E before D completes, F and G before E completes), which raises integration risk. Either way, the plan fits inside the six-month window. The difference is recorded in Appendix A (item S-1) for the guide’s confirmation.")
 
     d.h3("Risk analysis")
     d.tbl(["ID", "Risk", "Prob.", "Impact", "Mitigation", "Contingency"], [
-        ["R1", "Effort exceeds plan (sizing shows little slack in 17 weeks).", "H", "H", "Scope controls (Sec. 2.5.2); weekly progress check against {tab:cpm}.", "Use the ~9 weeks of window contingency; defer optional items."],
+        ["R1", "Effort exceeds plan (sizing shows little slack in the 14-week schedule).", "H", "H", "Scope controls (Sec. 2.5.2); weekly progress check against the Gantt chart.", "Use the contingency of about twelve weeks in the six-month window; defer optional items."],
         ["R2", "Resume layouts defeat the parser (multi-column, tables, headers).", "H", "M", "Two extractors (pdfplumber, PyMuPDF); candidate reviews parsed data; skills editable.", "Manual correction path; document limitation."],
         ["R3", "Embedding model quality is lower than expected for resume text.", "M", "M", "Skill-overlap component; weights configurable; TF-IDF baseline; evaluation protocol (Sec. 5.7).", "Tune w_{1}, w_{2}; consider another sentence-transformers model of 384 dimensions."],
         ["R4", "Resumes longer than the model’s 256-word-piece default limit are truncated {cite:allminilm}.", "H", "M", "Chunk text into windows, embed each, average and re-normalise (Sec. 3.5.5).", "Embed section summaries only."],

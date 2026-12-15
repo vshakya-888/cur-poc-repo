@@ -33,8 +33,9 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# uploads: hard limits before application code runs (Nginx also limits the body)
-DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+# uploads: the size of a resume file is limited by Nginx (client_max_body_size) and by
+# validate_resume_file(); DATA_UPLOAD_MAX_MEMORY_SIZE limits only non-file request bodies
+DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
 FILE_UPLOAD_PERMISSIONS = 0o640
 
 REST_FRAMEWORK = {

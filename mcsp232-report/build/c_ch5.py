@@ -69,6 +69,11 @@ def run(d):
         ("Persistence failure injected after the Resume row is created.", "No Resume or ResumeSkill rows remain; stored file deleted."),
         ("Embedding of a 1,000-word text.", "Vector length 384 and Euclidean norm 1 within 10^{-5}."),
         ("Identity stripping of text containing e-mail, phone and a “Date of birth” line.", "None of these appear in the output."),
+        ("Edit the candidate profile with phone “abc” and, separately, experience 51 (boundary: 50 and 51).", "Phone rejected; 50 accepted, 51 rejected (FR-2.1)."),
+        ("Contact extraction from a resume that contains one e-mail address and one phone number.", "Exactly that e-mail and phone are returned (FR-3.2)."),
+        ("Education extraction from text containing “B.Sc” and “MCA”.", "Highest level found, Master’s, is returned (FR-3.3)."),
+        ("A candidate uploads two resumes, then applies with the older one.", "The newer resume is the active one; applying with either of the candidate’s own resumes is accepted (FR-2.3)."),
+        ("On the review screen, remove one parsed skill, add one skill from the master, and try to add a skill that is not in the master.", "Removal and addition are saved; the non-master skill is rejected (FR-3.6)."),
     ], "TC-UNIT-M2")
     tcs(d, "ut3", "Unit test cases – Module 3 (Job Posting and Management)", [
         ("Create a job with valid fields and one skill of weight 0.8.", "Job saved with status open; embedding of length 384; JobSkill saved."),
@@ -94,6 +99,7 @@ def run(d):
         ("TC-UNIT-M4-12", "Two applications with equal score but different skill score, time, resume id.", "Order: higher skill score, then earlier time, then lower resume id."),
         ("TC-UNIT-M4-13", "Rounding of a raw value 70.845 to two decimals.", "70.85 (half-up)."),
         ("TC-UNIT-M4-14", "TF-IDF backend on two short texts.", "Similarity in [0, 1]; both vectors have unit length; identical texts give 1.0."),
+        ("TC-UNIT-M4-15", "Experience flag: resume with 3.0 years against minimum 2.0; resume with 1.5 years against minimum 2.0.", "Flag true and false respectively; the match score is identical with and without the flag (FR-6.3)."),
     ])
     tcs(d, "ut5", "Unit test cases – Module 5 (Job Recommendation Engine)", [
         ("Candidate with a resume; fixture of open, closed and already-applied jobs.", "Only open jobs not yet applied for are listed."),
@@ -102,6 +108,7 @@ def run(d):
         ("Run recommend twice for the same candidate.", "No duplicate rows (unique constraint); generated_at updated."),
         ("All jobs below the minimum score.", "Empty list and explanatory message."),
         ("Pre-filter returns fewer than N jobs (mocked).", "Exact scan is used and the full list is returned."),
+        ("A candidate saves a new active resume, and a new relevant job is opened.", "The candidate’s recommendations are regenerated and include the new job (FR-7.5)."),
     ], "TC-UNIT-M5")
     tcs(d, "ut6", "Unit test cases – Module 6 (Application Tracking)", [
         ("Apply to an open job with the candidate’s own resume.", "Application created; status applied; scores stored."),
@@ -119,6 +126,7 @@ def run(d):
         ("CSV export of a report with commas and quotes in text.", "Header present; row count correct; values correctly quoted; UTF-8."),
         ("PDF export.", "File begins with “%PDF”; contains the job title."),
         ("Report for a job owned by another recruiter.", "HTTP 403."),
+        ("Recruiter dashboard on the same fixture.", "Counters of open jobs, applications, shortlisted and interview equal the fixture counts (FR-11.6)."),
     ], "TC-UNIT-M7")
     tcs(d, "ut8", "Unit test cases – Module 8 (Administration)", [
         ("Add a skill with aliases; add another whose name equals the first in a different case.", "First accepted; second rejected."),

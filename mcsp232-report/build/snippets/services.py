@@ -23,9 +23,12 @@ def apply_to_job(candidate, job_id: int, resume_id: int, engine: MatchingEngine)
 
     Input : candidate (CandidateProfile), job_id, resume_id, engine (MatchingEngine)
     Output: the new Application (status 'applied')
-    Raises: ApplicationError('job_closed' | 'duplicate' | 'foreign_resume')
+    Raises: ApplicationError('job_not_found' | 'job_closed' | 'duplicate' | 'foreign_resume')
     """
-    job = Job.objects.select_for_update().get(pk=job_id)       # serialise concurrent applies
+    try:
+        job = Job.objects.select_for_update().get(pk=job_id)   # serialise concurrent applies
+    except Job.DoesNotExist:
+        raise ApplicationError("job_not_found", "This job does not exist.")
     if job.status != Job.Status.OPEN:
         raise ApplicationError("job_closed", "This job is closed.")
     try:

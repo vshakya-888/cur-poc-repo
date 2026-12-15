@@ -309,13 +309,13 @@ def paradigm():
 TASKS = [
     ("A", "Requirement analysis and literature review", 0.0, 2.0),
     ("B", "System design (DFD, ER, UI)", 2.0, 2.0),
-    ("C", "Database and environment setup", 4.0, 1.5),
-    ("D", "Modules 1-3: auth, resume parsing, job posting", 5.5, 3.0),
-    ("E", "Module 4: matching and screening engine (ML)", 8.5, 3.0),
-    ("F", "Module 5: recommendation engine (ML)", 11.5, 2.0),
-    ("G", "Modules 6-7: application tracking and reports", 11.5, 2.0),
-    ("H", "Integration and system testing", 13.5, 2.0),
-    ("I", "Documentation and report preparation", 15.5, 1.5),
+    ("C", "Database and environment setup", 3.0, 1.5),
+    ("D", "Modules 1-3: auth, resume parsing, job posting", 4.0, 3.0),
+    ("E", "Module 4: matching and screening engine (ML)", 6.0, 3.0),
+    ("F", "Module 5: recommendation engine (ML)", 8.0, 2.0),
+    ("G", "Modules 6-7: application tracking and reports", 9.5, 2.0),
+    ("H", "Integration and system testing", 11.0, 2.0),
+    ("I", "Documentation and report preparation", 12.5, 1.5),
 ]
 
 
@@ -323,25 +323,24 @@ def gantt():
     f = Fig(9.7, 4.9)
     ax = f.ax
     x0, x1 = 3.55, 9.2
-    tot = 17.0
+    tot = 14.0
     sx = lambda w: x0 + (x1 - x0) * w / tot
     ytop = 4.2
     rowh = 0.37
     cols = ["#2E75B6", "#5B9BD5", "#ED7D31", "#548235", "#7030A0", "#A66BBE", "#C55A11", "#BF9000", "#595959"]
-    for wk in range(0, 18):
+    for wk in range(0, 15):
         ax.plot([sx(wk), sx(wk)], [ytop + 0.08, ytop - rowh * len(TASKS) - 0.02], color="#DDDDDD", lw=0.6, zorder=1)
         ax.text(sx(wk), ytop + 0.18, str(wk), ha="center", va="center", fontsize=6.4)
     f.text((x0 + x1) / 2, ytop + 0.42, "Project timeline (weeks from project start; relative dates only)", fs=7.2, bold=True)
     for i, (k, name, s, d) in enumerate(TASKS):
         y = ytop - rowh * (i + 0.5)
         ax.add_patch(mp.FancyBboxPatch((sx(s), y - 0.12), sx(s + d) - sx(s), 0.24, boxstyle="round,pad=0,rounding_size=0.04",
-                                       fc=cols[i], ec="#C00000", lw=1.1, zorder=3))
+                                       fc=cols[i], ec="#333333", lw=0.8, zorder=3))
         f.text(sx(s + d) + 0.06, y, f"{d:g} wk", fs=6.2, ha="left")
         f.text(0.1, y, k, fs=7.4, bold=True, ha="left")
         f.text(0.38, y, name, fs=6.8, ha="left")
-    ax.add_patch(mp.Rectangle((0.12, 0.62), 0.3, 0.14, fc="#BBBBBB", ec="#C00000", lw=1.1, zorder=4))
-    f.text(0.52, 0.69, "Red outline = critical-path activity (all nine tasks have zero slack in this plan).", fs=6.3, ha="left")
-    f.text(0.12, 0.38, "Planned schedule in relative weeks; all durations as in the synopsis PERT table.", fs=6.3, ha="left", italic=True)
+    f.text(0.12, 0.62, "Start and finish times are those of the approved synopsis Gantt chart (about 14 weeks); durations equal those of the synopsis PERT table.", fs=6.3, ha="left")
+    f.text(0.12, 0.38, "Times are relative weeks from the project start.", fs=6.3, ha="left", italic=True)
     f.save(os.path.join(OUT, "gantt.png"))
 
 
@@ -371,9 +370,9 @@ def pert():
     act(1, 2, "A", 2); act(2, 3, "B", 2); act(3, 4, "C", 1.5); act(4, 5, "D", 3); act(5, 6, "E", 3)
     act(6, 7, "F", 2, off=(-0.18, 0.25)); act(6, 8, "G", 2, off=(-0.18, -0.25)); act(7, 8, "dummy", 0, dash=True, off=(0.3, 0.0))
     act(8, 9, "H", 2); act(9, 10, "I", 1.5)
-    f.text(4.85, 4.4, "PERT / CPM network (activity-on-arrow). Event node: top = event no.; bottom-left = earliest time TE; bottom-right = latest time TL (weeks).", fs=6.8, bold=True, color="#1F3864")
-    f.text(4.85, 0.75, "Critical path (zero slack):  A - B - C - D - E - F - H - I   and   A - B - C - D - E - G - H - I.   Project duration = 17 weeks.", fs=7.0, bold=True, color="#C00000")
-    f.text(4.85, 0.45, "The synopsis's PERT table gives single-point durations; three-point (optimistic / most likely / pessimistic) estimates were not provided, so CPM-style deterministic times are used.", fs=5.9, italic=True)
+    f.text(4.85, 4.4, "PERT / CPM network (activity-on-arrow), strict finish-to-start reading of the synopsis PERT table. Event node: top = event no.; bottom-left = earliest time TE; bottom-right = latest time TL (weeks).", fs=6.8, bold=True, color="#1F3864")
+    f.text(4.85, 0.75, "Strict finish-to-start duration = 17 weeks; critical paths A-B-C-D-E-F-H-I and A-B-C-D-E-G-H-I. The approved Gantt chart (14 weeks) overlaps activities; see Sec. 2.5.4.", fs=7.0, bold=True, color="#C00000")
+    f.text(4.85, 0.45, "The synopsis PERT table gives single-point durations, so deterministic CPM times are used (no optimistic / most likely / pessimistic estimates are available).", fs=5.9, italic=True)
     f.save(os.path.join(OUT, "pert.png"))
 
 

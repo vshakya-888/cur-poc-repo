@@ -1,4 +1,7 @@
-"""jobs/models.py (excerpt) - Job and JobSkill with the constraints of Sec. 3.4."""
+"""jobs/models.py (excerpt) - Job and JobSkill with the constraints of Sec. 3.4.
+
+CheckConstraint(condition=...) requires Django 5.1 or later (Django 5.2 LTS is the target).
+"""
 from django.db import models
 from django.db.models import Q
 from pgvector.django import HnswIndex, VectorField
@@ -16,7 +19,7 @@ class Job(models.Model):
     description = models.TextField()
     min_experience = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True)
     location = models.CharField(max_length=100, blank=True)
-    employment_type = models.CharField(max_length=30, blank=True)
+    employment_type = models.CharField(max_length=30, null=True, blank=True)
     status = models.CharField(max_length=15, choices=Status.choices, default=Status.OPEN)
     posted_date = models.DateTimeField(auto_now_add=True)
     embedding = VectorField(dimensions=384, null=True, blank=True)
@@ -27,7 +30,7 @@ class Job(models.Model):
             models.CheckConstraint(condition=Q(min_experience__gte=0), name="job_min_exp_nonneg"),
             models.CheckConstraint(condition=Q(status__in=["open", "closed"]), name="job_status_valid"),
             models.CheckConstraint(
-                condition=Q(employment_type__in=["", "full-time", "part-time", "intern"]),
+                condition=Q(employment_type__in=["full-time", "part-time", "intern"]),   # NULL passes
                 name="job_type_valid"),
         ]
         indexes = [

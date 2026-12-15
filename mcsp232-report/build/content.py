@@ -15,7 +15,6 @@ def build(d):
     # ---- Part B: front matter (roman)
     d.new_section(fmt="lowerRoman", start=1, unlink=True)
     c_front.certificate(d)
-    c_front.declaration(d)
     c_front.acknowledgement(d)
     c_front.abstract(d)
     c_front.contents(d)

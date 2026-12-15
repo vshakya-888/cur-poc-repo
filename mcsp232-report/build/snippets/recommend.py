@@ -13,7 +13,7 @@ def prefilter_jobs(candidate_vector, applied_job_ids, m: int):
     """
     with transaction.atomic():
         with connection.cursor() as cur:   # make the HNSW search wide enough for LIMIT m
-            cur.execute("SELECT set_config('hnsw.ef_search', %s, true)", [str(max(40, int(m)))])
+            cur.execute("SELECT set_config('hnsw.ef_search', %s, true)", [str(min(1000, max(40, int(m))))])
         qs = (Job.objects.filter(status=Job.Status.OPEN, embedding__isnull=False)
               .exclude(pk__in=list(applied_job_ids))
               .annotate(distance=CosineDistance("embedding", candidate_vector))

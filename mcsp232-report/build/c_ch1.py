@@ -77,11 +77,11 @@ def run(d):
         "Automated interview scheduling, video interviewing and offer-letter generation.",
         "Online payments and paid job-promotion features.",
         "Native mobile applications (the web interface is responsive but is not a separate app).",
-        "Optical character recognition of scanned (image-only) resumes. This exclusion is introduced by this report: the synopsis lists PDF/DOCX parsing only, and pdfplumber/PyMuPDF extract embedded text, not pixels. An image-only PDF is rejected with a clear message (see Sec. 3.5.1).",
     ])
     d.h3("Assumptions and constraints")
     d.bl([
         "Resumes and job descriptions are written mainly in English.",
+        "Resumes are text-based documents. The libraries named in the synopsis extract embedded text, not pixels, so a scanned image-only PDF cannot be parsed and is rejected with a message (Sec. 3.5.1); optical character recognition is not provided.",
         "The pre-trained sentence-embedding model is used as released; no model training or fine-tuning is part of the scope.",
         "The system supports a recruiter’s decision; it does not take hiring decisions. The final decision always rests with a human.",
         "The development, test and demonstration environment is a single machine meeting the minimum hardware specification of the synopsis (Intel Core i5 8th gen or equivalent, 8 GB RAM – 16 GB recommended – and a 256 GB SSD).",
@@ -139,10 +139,10 @@ def run(d):
         ["Requirements and analysis models (Ch. 2)", "Specified from the approved synopsis: SRS, DFD, UML and ER models, data dictionary.", "–", "Checked for consistency against the synopsis and the IGNOU guidelines."],
         ["Architecture and deployment (Sec. 3.2, Ch. 6)", "Three-tier design with Nginx, Gunicorn, Django and PostgreSQL.", "Nginx and Django security-settings excerpts written.", "The Nginx excerpt passes the `nginx -t` syntax test; the settings excerpt is syntax-checked. The system has not been deployed."],
         ["Database (Sec. 3.4, 4.2)", "13 tables with keys, constraints, views and roles.", "SQL scripts for schema, seed data, views and roles.", "Executed on PostgreSQL 16 with pgvector: all objects were created without error and the integrity rules were probed on sample rows."],
-        ["Core algorithms (Sec. 3.5)", "Parsing pipeline, TF-IDF and embedding vectorisation, weighted skill overlap, match score, ranking, recommendation.", "Reference source for scoring, experience computation, resume validation and extraction, access control, application service and vector pre-filter (Sec. 4.3).", "Syntax-checked with Python 3.12; the scoring and experience modules were run on sample inputs. No unit-test suite has been run; the framework-dependent modules were not executed."],
+        ["Core algorithms (Sec. 3.5)", "Parsing pipeline, TF-IDF and embedding vectorisation, weighted skill overlap, match score, ranking, recommendation.", "Reference source for scoring, experience computation, resume validation and extraction, access control, application service and vector pre-filter (Sec. 4.3).", "Syntax-checked with Python 3.12; the scoring and experience modules and the DOCX text extraction and file-validation functions were run on small sample inputs. No unit-test suite has been run; the framework-dependent modules were not executed."],
         ["Application modules 1–8 (Sec. 3.6)", "Module specifications with process logic and validation.", "Beyond the components above, the application code is not part of this report.", "No application-level results are reported."],
         ["User interface (Sec. 3.8, Ch. 7)", "Wireframes and report layouts.", "–", "No screenshots are included."],
-        ["Test cases (Ch. 5)", "111 test cases with expected results, derived from the requirements.", "Specifications only.", "No test execution results are reported."],
+        ["Test cases (Ch. 5)", "119 test cases with expected results, derived from the requirements.", "Specifications only.", "No test execution results are reported."],
         ["Match-quality evaluation (Sec. 5.7)", "Evaluation protocol.", "–", "Not performed; no accuracy figures are reported."],
     ], [3.3, 4.9, 3.9, 3.9], "evidence", "Basis of each part of the report", size=8.6)
 

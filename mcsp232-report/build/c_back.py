@@ -20,40 +20,43 @@ def appendix_a(d):
     d.chapter("Refinements, Clarifications and Traceability to the Approved Synopsis", label="A")
     d.p("This appendix lists every place where this report refines or clarifies the approved synopsis, so that the project guide can review each decision. The approved title, objectives, modules, entities and scoring formula are unchanged.")
     d.h2("Design refinements and additions")
-    d.tbl(["ID", "Refinement", "Reason", "Report"], [
-        ["R-1", "Column `is_active` in USER", "Administrator must deactivate accounts (FR-10.2).", "3.4.3"],
-        ["R-2", "Column `embedding VECTOR(384)` in JOB", "Cosine similarity needs the job vector; stored to avoid recomputation.", "3.4.3"],
-        ["R-3", "Column `aliases TEXT[]` in SKILL", "Synonym handling promised in Section 5.2 of the synopsis (“ML” vs “machine learning”).", "3.4.3, 3.5.7"],
-        ["R-4", "Module 8 scheduled inside activities D and G", "The PERT table has no task for Module 8; the skill master is needed before parsing.", "2.5.1"],
-        ["R-5", "Columns `semantic_score`, `skill_score` in APPLICATION", "Explainable score; skill-gap report.", "3.4.3"],
-        ["R-6", "Status value `interview` in APPLICATION", "FR-9 lists it; the synopsis CHECK constraint did not.", "3.4.3, 2.7.7"],
-        ["R-7", "Tables AUDIT_LOG and SYSTEM_CONFIG", "Module 8 requires audit logs and configurable weights.", "3.4.3"],
-        ["R-8", "Constraints: UNIQUE on profile user ids, (job, candidate), (candidate, job); CHECKs; ON DELETE rules", "Synopsis marked keys but left constraints implicit.", "3.4.4"],
-        ["R-9", "Physical table `app_user`; `TIMESTAMPTZ` for timestamps", "`user` is reserved in PostgreSQL; Django uses aware datetimes.", "3.4.1"],
-        ["R-10", "ReportLab for PDF export (not in the synopsis stack)", "A PDF library is needed for FR-11.4; CSV uses the standard library.", "3.6.7"],
-        ["R-11", "Composite foreign key (resume_id, candidate_id) in APPLICATION; ON DELETE SET NULL (resume_id)", "Guarantee that an application uses the applicant’s own resume; allow erasure.", "3.4.4, 3.4.5"],
-        ["R-12", "“Active resume” = most recent upload", "Avoids a new column.", "3.4.3"],
-        ["R-13", "Django 5.2 LTS (not 6.x)", "Synopsis says 5.x; 5.2 is supported to April 2028 {cite:djangodl}. IGNOU asks for latest versions.", "1.7"],
-        ["R-14", "OCR excluded; image-only PDFs rejected", "Libraries named extract embedded text only.", "1.5, 3.5.1"],
-        ["R-15", "Server-rendered Bootstrap pages; React not used", "Synopsis says “optionally React”.", "1.7"],
-        ["R-16", "DFD Level 1 with process 8.0 and store D7; Level-2 flows F19, F32", "Balance with Level 0, which has the Administrator.", "2.7.2, 2.7.3"],
-        ["R-17", "Only w_{1} stored; initial w_{1} = w_{2} = 0.5", "Guarantees w_{1} + w_{2} = 1; neutral starting value to be calibrated.", "3.5.8"],
-        ["R-18", "Semantic component clipped at 0; TF-IDF as selectable backend and baseline", "Keeps the score in 0–100; objective O3 needs both vectorisations.", "3.5.3, 3.5.6"],
-        ["R-19", "Stored `parsed_text` is identity-stripped", "Fairness and privacy.", "3.5.12"],
-        ["R-20", "Embedding by overlapping windows, mean-pooled", "Model input limit of 256 word pieces.", "3.5.5"],
-        ["R-21", "Session authentication for web and API", "Synopsis allows “sessions/tokens”.", "6.2"],
-        ["R-22", "21 use cases instead of 12", "Every functional requirement covered.", "2.7.4"],
-    ], [1.1, 6.0, 7.0, 1.9], "refine", "Design refinements and additions relative to the approved synopsis", size=8.6)
+    d.p("Each refinement adds detail to the approved design or corrects an inconsistency in it. The last column states whether the refinement adds data or behaviour that the synopsis does not state, so that it needs the project guide’s confirmation; none of them changes an approved objective, the approved modules, the approved entities or the match-score formula.")
+    d.tbl(["ID", "Refinement", "Reason", "Report", "Guide to confirm"], [
+        ["R-1", "Column `is_active` in USER", "Administrators must be able to deactivate accounts (FR-10, “manage users”).", "3.4.3", "Yes – schema addition"],
+        ["R-2", "Column `embedding VECTOR(384)` in JOB", "Cosine similarity needs the job vector (objective O3); stored to avoid recomputation.", "3.4.3", "Yes – schema addition"],
+        ["R-3", "Column `aliases TEXT[]` in SKILL", "Synonym handling promised in Section 5.2 of the synopsis (“ML” versus “machine learning”).", "3.4.3, 3.5.7", "Yes – schema addition"],
+        ["R-4", "Module 8 scheduled inside activities D and G", "The synopsis PERT table has no task for Module 8; the skill master is needed before parsing.", "2.5.1", "Yes – schedule allocation"],
+        ["R-5", "Columns `semantic_score`, `skill_score` in APPLICATION", "Store the two components of the approved formula for explanation and the skill-gap report.", "3.4.3", "Yes – schema addition"],
+        ["R-6", "Status value `interview` in APPLICATION", "FR-9 lists it; the synopsis CHECK constraint omitted it.", "3.4.3, 2.7.7", "Yes – corrects an inconsistency"],
+        ["R-7", "Tables AUDIT_LOG and SYSTEM_CONFIG", "Module 8 (“configure scoring weights”, “review audit logs”) and Section 11 of the synopsis need storage for them.", "3.4.3", "Yes – new tables"],
+        ["R-8", "NOT NULL, CHECK and ON DELETE rules; UNIQUE on profile user ids, on (job, candidate) and on (candidate, job)", "The synopsis marks keys and says constraints are “proper” but does not list them. The two business-rule uniques (one application per candidate and job; one recommendation per pair) are new rules.", "3.4.4", "Yes – business rules"],
+        ["R-9", "Physical table `app_user`; `TIMESTAMPTZ` columns", "`user` is reserved in PostgreSQL; Django stores aware datetimes.", "3.4.1", "No – naming and type detail"],
+        ["R-10", "ReportLab for PDF export", "FR-11 requires PDF export; the synopsis stack names no PDF library (CSV uses the standard library).", "3.6.7", "Yes – library outside the listed stack"],
+        ["R-11", "Composite foreign key (resume_id, candidate_id) in APPLICATION", "Guarantees that an application uses the applicant’s own resume; allows erasure of a resume.", "3.4.4, 3.4.5", "Yes – schema addition"],
+        ["R-12", "“Active resume” = most recent upload", "Avoids a new column.", "3.4.3", "No – derived rule"],
+        ["R-13", "Django 5.2 LTS (not 6.x)", "The synopsis says 5.x; 5.2 is supported to April 2028 {cite:djangodl}; IGNOU asks for the latest versions.", "1.7", "Yes – version choice"],
+        ["R-14", "Resumes are assumed to be text-based; no OCR", "The libraries named in the synopsis extract embedded text only; scanned images are rejected with a message.", "1.5, 3.5.1", "Yes – assumption on scope"],
+        ["R-15", "Server-rendered Bootstrap pages; React not used", "The synopsis lists React as optional.", "1.7", "No – within the synopsis"],
+        ["R-16", "DFD Level 1 with process 8.0 and store D7; Level-2 flows F19, F32", "Balances Level 1 with Level 0, which has the Administrator.", "2.7.2, 2.7.3", "No – diagram correction (D7 follows R-7)"],
+        ["R-17", "Only w_{1} stored; w_{1} = w_{2} = 0.5 as the initial value", "Guarantees w_{1} + w_{2} = 1. The 50:50 split is an **assumed, illustrative** starting value: no calibration or experiment supports it.", "3.5.8", "Yes – assumed value"],
+        ["R-18", "Semantic component clipped at 0; TF-IDF as selectable backend and baseline", "Keeps the score in 0–100; objective O3 requires both vectorisations.", "3.5.3, 3.5.6", "No – within objective O3"],
+        ["R-19", "Stored `parsed_text` is identity-stripped before scoring", "Privacy and bias reduction; the synopsis lists bias checks as future scope, so this is an added behaviour.", "3.5.12", "Yes – added behaviour"],
+        ["R-20", "Embedding by overlapping windows, mean-pooled", "The model’s default input limit is 256 word pieces {cite:allminilm}.", "3.5.5", "No – implementation detail"],
+        ["R-21", "Session authentication for web and API", "The synopsis allows “sessions/tokens”.", "6.2", "No – within the synopsis"],
+        ["R-22", "21 use cases instead of 12", "Every functional requirement is covered by a use case.", "2.7.4", "No – analysis detail"],
+        ["R-23", "Consent notice at registration; retention periods (12 months; audit log 24 months)", "Proposed privacy controls under the DPDP Act, 2023 {cite:dpdp}; the synopsis states no retention policy.", "6.7", "Yes – added policy"],
+    ], [1.1, 4.6, 6.1, 1.7, 2.5], "refine", "Design refinements and additions relative to the approved synopsis", size=8.3)
     d.h2("Clarifications of inconsistencies inside the synopsis")
-    d.tbl(["ID", "Observation", "Resolution"], [
-        ["S-1", "Text and Gantt chart say about 14 weeks with overlapping tasks; the PERT table’s finish-to-start dependencies sum to 17 weeks.", "17-week baseline adopted; 14 weeks only by fast-tracking (Sec. 2.5.4)."],
+    d.tbl(["ID", "Observation", "Treatment in this report"], [
+        ["S-1", "Schedule. Section 5.5 of the synopsis says about 14 weeks and its Gantt chart ends at week 14 with overlapping activities (start times A 0, B 2, C 3, D 4, E 6, F 8, G 9.5, H 11, I 12.5). Its PERT table (same durations) lists predecessors that, read as finish-to-start, give 17 weeks along A–B–C–D–E–(F or G)–H–I. The two differ by three weeks of overlap ({tab:overlap}).", "The Gantt chart (14 weeks) is the schedule used. 17 weeks is shown only as the strict reading of the PERT table and is **not** treated as approved. **Guide to confirm** that the overlaps are intended."],
         ["S-2", "FR-9 includes status “interview”; the APPLICATION check allows only applied / shortlisted / rejected.", "R-6."],
         ["S-3", "DFD Level 1 has no Administrator although Level 0 has; seven processes versus eight modules.", "R-16."],
-        ["S-4", "Module 8 does not appear in the PERT table.", "R-4."],
+        ["S-4", "Module 8 does not appear in the PERT table or Gantt chart.", "R-4."],
         ["S-5", "Section 5.2 relies on synonym handling but no data structure stores synonyms.", "R-3."],
-        ["S-6", "APPLICATION contains both candidate_id and resume_id although resume_id determines candidate_id (a transitive dependency in a table claimed to be in 3NF).", "Kept deliberately and protected by a composite foreign key (Sec. 3.4.5, R-11)."],
-        ["S-7", "The formula is called “illustrative”; the vector representation and the values of w_{1}, w_{2} are not given.", "Specified in Sec. 3.5; defaults flagged as uncalibrated (R-17)."],
-    ], [1.1, 8.3, 6.6], "synincons", "Clarifications of inconsistencies in the synopsis", size=9)
+        ["S-6", "APPLICATION contains both candidate_id and resume_id although resume_id determines candidate_id (a transitive dependency in a table described as 3NF).", "Kept deliberately and protected by a composite foreign key (Sec. 3.4.5, R-11)."],
+        ["S-7", "The formula is called “illustrative”; the vector representation and the values of w_{1}, w_{2} are not given.", "Specified in Sec. 3.5; the 50:50 weights are an assumed value (R-17)."],
+        ["S-8", "The text under the PERT table says the critical path runs through the recommendation engine (F). In the approved Gantt chart, modules 6–7 (G) finish at week 11.5 and F at week 10, and F and G have equal durations in the PERT table.", "Reported in Sec. 2.5.4. **Guide to confirm** which of F and G is intended on the critical path."],
+    ], [1.1, 9.4, 5.5], "synincons", "Clarifications of inconsistencies in the synopsis", size=8.6)
     d.h2("Mapping of synopsis sections to this report")
     d.tbl(["Synopsis section", "Content", "Report section"], [
         ["1", "Title", "Cover; used verbatim throughout"],
@@ -73,31 +76,76 @@ def appendix_a(d):
         ["12", "Future scope", "8.2"],
         ["13", "Bibliography", "Bibliography (all ten items cited)"],
     ], [3.0, 7.0, 6.0], "synmap", "Mapping of the approved synopsis to the report", size=9.3)
-    d.p("The refinements R-1 to R-22 and the clarifications S-1 to S-7 are recorded for review by the project guide; none changes an approved objective, module, entity or the match-score formula.")
+    d.p("The refinements R-1 to R-23 and the clarifications S-1 to S-8 are recorded for review by the project guide.")
+
+
+TRACE = [
+    # requirement, objectives, module, use cases, test cases
+    ("FR-1.1, 1.2, 1.3, 1.7", "O1, O7", "1", "UC-01", "TC-UNIT-M1-01…04"),
+    ("FR-1.4", "O7", "1", "UC-02", "TC-UNIT-M1-05…07; TC-SEC-08, 10"),
+    ("FR-1.5", "O7", "1", "UC-01, 02", "TC-SEC-07"),
+    ("FR-1.6", "O7", "1", "all", "TC-UNIT-M1-08; TC-INT-11; TC-SEC-04"),
+    ("FR-2.1", "O1", "2", "UC-03", "TC-UNIT-M2-17"),
+    ("FR-2.2", "O1", "2", "UC-04", "TC-UNIT-M2-01…04; TC-SEC-06"),
+    ("FR-2.3", "O1", "2", "UC-04", "TC-UNIT-M2-20"),
+    ("FR-2.4", "O1", "2", "UC-04", "TC-SEC-06, 12"),
+    ("FR-3.1", "O2", "2", "UC-05", "TC-UNIT-M2-05…07"),
+    ("FR-3.2", "O2", "2", "UC-05", "TC-UNIT-M2-18"),
+    ("FR-3.3", "O2", "2", "UC-05", "TC-UNIT-M2-19"),
+    ("FR-3.4", "O2", "2", "UC-05", "TC-UNIT-M2-08…10"),
+    ("FR-3.5", "O2", "2", "UC-05", "TC-UNIT-M2-11…13; TC-INT-02; TC-SYS-F5, F6"),
+    ("FR-3.6", "O2", "2", "UC-06", "TC-UNIT-M2-21"),
+    ("FR-3.7", "O3", "2", "UC-05", "TC-UNIT-M2-15"),
+    ("FR-4.1, 4.2", "O1", "3", "UC-12", "TC-UNIT-M3-01…03; TC-INT-04"),
+    ("FR-4.3", "O1", "3", "UC-12", "TC-UNIT-M3-05; TC-INT-08"),
+    ("FR-4.4", "O3", "3", "UC-12", "TC-UNIT-M3-01, 04"),
+    ("FR-4.5", "O1", "3", "UC-12", "TC-UNIT-M3-06"),
+    ("FR-4.6", "O1", "3", "UC-07", "TC-UNIT-M3-07"),
+    ("FR-5.1", "O3, O4", "4", "UC-11", "TC-UNIT-M4-01…04, 06…11, 13, 14; TC-SYS-F7"),
+    ("FR-5.2", "O4", "4", "UC-11", "TC-INT-05"),
+    ("FR-5.3", "O4", "4", "UC-11", "TC-UNIT-M4-05; TC-SYS-R1"),
+    ("FR-5.4", "O4", "4", "UC-11", "TC-INT-06"),
+    ("FR-6.1", "O4", "4", "UC-13", "TC-UNIT-M4-12; TC-SYS-F4"),
+    ("FR-6.2", "O4", "4", "UC-13", "TC-UNIT-M4-04, 06, 07"),
+    ("FR-6.3", "O4", "4", "UC-13", "TC-UNIT-M4-15"),
+    ("FR-7.1, 7.2", "O5", "5", "UC-08", "TC-UNIT-M5-01, 02; TC-INT-08"),
+    ("FR-7.3", "O5", "5", "UC-08", "TC-UNIT-M5-03, 05"),
+    ("FR-7.4", "O5", "5", "UC-08", "TC-UNIT-M5-04"),
+    ("FR-7.5", "O5", "5", "UC-08", "TC-UNIT-M5-07"),
+    ("FR-8.1", "O6", "6", "UC-09", "TC-UNIT-M6-01…04; TC-INT-05"),
+    ("FR-8.2", "O6", "6", "UC-10", "TC-SYS-F1"),
+    ("FR-9.1", "O6", "6", "UC-15", "TC-UNIT-M6-05, 06"),
+    ("FR-9.2", "O6", "6", "UC-15", "TC-UNIT-M6-07; TC-INT-07"),
+    ("FR-10.1", "O7", "8", "UC-18", "TC-UNIT-M8-01…03; TC-INT-02"),
+    ("FR-10.2", "O7", "8", "UC-19", "TC-UNIT-M8-07"),
+    ("FR-10.3", "O7", "8", "UC-20", "TC-UNIT-M8-04, 05; TC-INT-06"),
+    ("FR-10.4", "O7", "8", "UC-21", "TC-SYS-F3"),
+    ("FR-10.5", "O7", "8", "UC-21", "TC-UNIT-M8-06; TC-SEC-11"),
+    ("FR-11.1", "O8", "7", "UC-13, 16", "TC-UNIT-M7-01"),
+    ("FR-11.2", "O8", "7", "UC-16", "TC-UNIT-M7-02; TC-INT-10"),
+    ("FR-11.3", "O8", "7", "UC-16", "TC-UNIT-M7-03"),
+    ("FR-11.4", "O8", "7", "UC-17", "TC-UNIT-M7-04, 05; TC-SYS-F2"),
+    ("FR-11.5", "O5, O8", "5, 7", "UC-08", "TC-UNIT-M5-01, 02; TC-SYS-F8"),
+    ("FR-11.6", "O8", "7", "UC-16", "TC-UNIT-M7-07"),
+    ("NFR-1", "O4", "4", "–", "TC-SYS-P1"),
+    ("NFR-2", "O2", "2", "–", "TC-SYS-P2"),
+    ("NFR-3", "O5", "5", "–", "TC-SYS-P3; TC-UNIT-M5-06"),
+    ("NFR-4", "O7", "1, all", "–", "TC-SEC-01…12"),
+    ("NFR-5", "O7", "1, 2", "–", "TC-SEC-06, 08, 09"),
+    ("NFR-6", "O9", "all", "–", "TC-SYS-U1, U2"),
+    ("NFR-7, 8", "O9", "all", "–", "Design and code review (no test case)"),
+    ("NFR-9", "O4", "4", "–", "TC-UNIT-M4-05; TC-SYS-R1"),
+    ("NFR-10", "O2", "2", "–", "TC-UNIT-M2-14; TC-INT-03"),
+    ("NFR-11", "O9", "all", "–", "TC-SYS-C1"),
+    ("NFR-12", "O7", "2", "–", "TC-SYS-PR1; TC-INT-09"),
+    ("NFR-13", "O7", "6, 8", "–", "TC-INT-07"),
+]
 
 
 def appendix_b(d):
     d.chapter("Requirements Traceability Matrix", label="B")
-    d.p("The matrix links each approved objective to the functional requirements, the module, the use cases and the test cases that verify it. All test cases are **designed but not executed**.")
-    d.tbl(["Req.", "Obj.", "Module", "Use cases", "Unit tests", "Integration / system / security tests"], [
-        ["FR-1", "O1, O7", "1", "UC-01, 02", "TC-UNIT-M1-01…08", "TC-INT-01, 11; TC-SEC-03, 04, 07, 08, 10"],
-        ["FR-2", "O1", "2", "UC-03, 04", "TC-UNIT-M2-01…04", "TC-INT-01; TC-SEC-06; TC-SYS-F1, F5"],
-        ["FR-3", "O2, O3", "2", "UC-05, 06", "TC-UNIT-M2-05…16", "TC-INT-02, 03; TC-SYS-F5, F6"],
-        ["FR-4", "O1", "3", "UC-07, 12", "TC-UNIT-M3-01…07", "TC-INT-04, 08; TC-SYS-F2"],
-        ["FR-5", "O3, O4", "4", "UC-11", "TC-UNIT-M4-01…14", "TC-INT-05, 06; TC-SYS-F7, R1, P1"],
-        ["FR-6", "O4", "4", "UC-13", "TC-UNIT-M4-12", "TC-SYS-F4, F8"],
-        ["FR-7", "O5", "5", "UC-08", "TC-UNIT-M5-01…06", "TC-INT-08, 09; TC-SYS-F1, F8, P3"],
-        ["FR-8", "O6", "6", "UC-09, 10", "TC-UNIT-M6-01…04", "TC-INT-05; TC-SYS-F1"],
-        ["FR-9", "O6", "6", "UC-15", "TC-UNIT-M6-05…07", "TC-INT-07; TC-SYS-F2"],
-        ["FR-10", "O7", "8", "UC-18…21", "TC-UNIT-M8-01…07", "TC-INT-02, 06; TC-SYS-F3; TC-SEC-11"],
-        ["FR-11", "O8", "7", "UC-13, 16, 17", "TC-UNIT-M7-01…06", "TC-INT-10; TC-SYS-F2"],
-        ["NFR-1…3", "O4, O5", "4, 5", "–", "–", "TC-SYS-P1, P2, P3"],
-        ["NFR-4, 5", "O7", "1, all", "–", "–", "TC-SEC-01…12"],
-        ["NFR-6…8", "O9", "All", "–", "–", "TC-SYS-U1, U2, C1; code review"],
-        ["NFR-9, 10, 13", "O4", "4, 2, 8", "–", "TC-UNIT-M4-05", "TC-SYS-R1; TC-INT-03, 07"],
-        ["NFR-12", "O7", "2", "–", "–", "TC-SYS-PR1; TC-INT-09"],
-        ["–", "O9", "All", "–", "–", "Evidence: this report (analysis, design, test design, documentation)"],
-    ], [1.9, 1.5, 1.5, 2.2, 3.4, 5.5], "trace", "Requirements traceability matrix", size=8.6)
+    d.p("The matrix links each functional and non-functional requirement to the approved objective it serves, the module, the use cases and the test cases that verify it. Objective O9 (software-engineering practice and documentation) is evidenced by the report itself. The test cases are **specifications**; their execution is not reported (Sec. 5.8).")
+    d.tbl(["Requirement", "Objective", "Module", "Use cases", "Test cases"], [list(r) for r in TRACE], [3.0, 1.7, 1.6, 2.1, 7.6], "trace", "Requirements traceability matrix", size=8.4)
 
 
 def appendix_c(d):
@@ -110,7 +158,7 @@ def appendix_c(d):
         ["Document embedding from windows", "e = (Σ e_{i}) / ‖Σ e_{i}‖", "Sec. 3.5.5"],
         ["Weighted skill overlap", "WSO = Σ_{s ∈ S_{r} ∩ S_{j}} w_{j}(s) / Σ_{s ∈ S_{j}} w_{j}(s)", "Sec. 3.5.7"],
         ["Match score (approved formula)", "MS = 100 × (w_{1} × cosine_similarity + w_{2} × weighted_skill_overlap), w_{1} + w_{2} = 1", "Sec. 3.5.8"],
-        ["Experience", "years = round(min(12⁻¹ × Σ months of merged intervals, 50), 1)", "Sec. 3.5.1"],
+        ["Experience", "years = round(min((Σ months of merged intervals) ÷ 12, 50), 1)", "Sec. 3.5.1"],
         ["Function points", "AFP = UFP × (0.65 + 0.01 × TDI)", "Sec. 2.5.2"],
         ["CPM times", "EF = ES + duration; float = LS − ES", "Sec. 2.5.4"],
         ["Cosine distance (pgvector `<=>`)", "distance = 1 − cos", "Sec. 3.5.6, 3.5.10"],

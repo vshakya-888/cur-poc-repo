@@ -10,4 +10,4 @@ SELECT DISTINCT ON (lower(btrim(skill_name)))
 FROM   skill_stage
 WHERE  btrim(skill_name) <> ''
 ORDER  BY lower(btrim(skill_name))
-ON CONFLICT (skill_name) DO NOTHING;
+ON CONFLICT DO NOTHING;                    -- also skips names that differ only in case

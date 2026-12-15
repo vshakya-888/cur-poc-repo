@@ -29,8 +29,11 @@ def validate_resume_file(path: Path, max_bytes: int) -> None:
     if suffix == ".pdf" and not head.startswith(b"%PDF-"):
         raise ResumeError("The file is not a valid PDF.")
     if suffix == ".docx":
-        if not zipfile.is_zipfile(path) or "word/document.xml" not in zipfile.ZipFile(path).namelist():
+        if not zipfile.is_zipfile(path):
             raise ResumeError("The file is not a valid DOCX document.")
+        with zipfile.ZipFile(path) as archive:
+            if "word/document.xml" not in archive.namelist():
+                raise ResumeError("The file is not a valid DOCX document.")
 
 
 def _pdf_text_pdfplumber(path: Path) -> str:
@@ -46,12 +49,18 @@ def _pdf_text_pymupdf(path: Path) -> str:
 
 
 def _docx_text(path: Path) -> str:
+    """Paragraphs and table cells of a DOCX file, in document order."""
     from docx import Document
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
     doc = Document(str(path))
-    parts = [p.text for p in doc.paragraphs]
-    for table in doc.tables:
-        for row in table.rows:
-            parts.extend(cell.text for cell in row.cells)
+    parts: list[str] = []
+    for child in doc.element.body.iterchildren():
+        if child.tag.endswith("}p"):
+            parts.append(Paragraph(child, doc).text)
+        elif child.tag.endswith("}tbl"):
+            for row in Table(child, doc).rows:
+                parts.extend(cell.text for cell in row.cells)
     return "\n".join(parts)
 
 

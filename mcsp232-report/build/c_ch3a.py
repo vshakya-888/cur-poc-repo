@@ -140,7 +140,7 @@ deploy/      nginx.conf  gunicorn.conf.py  schema.sql
     ])
     table_spec(d, "t_skill", "Structure of tables SKILL, JOB_SKILL and RESUME_SKILL", [
         ["skill_id", "SERIAL", "PK (SKILL)", "Identifier of the skill."],
-        ["skill_name", "VARCHAR(80)", "UQ, NN", "Canonical skill name."],
+        ["skill_name", "VARCHAR(80)", "NN; UQ, also unique ignoring case", "Canonical skill name."],
         ["category", "VARCHAR(50)", "", "Group, e.g. programming language, database, framework."],
         ["aliases *", "TEXT[]", "NN, DEFAULT empty array", "Synonyms and abbreviations (e.g. “ML” for machine learning)."],
         ["job_id, skill_id", "INT, INT", "Composite PK (JOB_SKILL); FK → job (CASCADE), FK → skill (RESTRICT)", "A skill required by a job."],
@@ -179,7 +179,7 @@ deploy/      nginx.conf  gunicorn.conf.py  schema.sql
 
     d.h3("Data integrity and constraints")
     d.tbl(["Integrity type", "Rules and mechanism"], [
-        ["Entity integrity", "Every table has a primary key (surrogate or composite) that is NOT NULL and unique. Alternate keys: `app_user.email`, `skill.skill_name`, `(job_id, candidate_id)` in application, `(candidate_id, job_id)` in recommendation, `user_id` in candidate_profile and recruiter."],
+        ["Entity integrity", "Every table has a primary key (surrogate or composite) that is NOT NULL and unique. Alternate keys: `app_user.email`, `skill.skill_name` (unique ignoring case), `(job_id, candidate_id)` in application, `(candidate_id, job_id)` in recommendation, `user_id` in candidate_profile and recruiter."],
         ["Referential integrity", "Foreign keys as in the table specifications. Deletion rules: deleting a user cascades to the profile and, through it, to the resumes, applications and recommendations; an organisation or recruiter that still owns jobs cannot be deleted (RESTRICT); a skill in use cannot be deleted (RESTRICT; deactivate instead); deleting a resume keeps the application but sets its resume reference to NULL (right to erasure without losing the hiring record)."],
         ["Domain (value) integrity", "CHECK constraints on role, status, employment_type, proficiency, weight (0 < w ≤ 1), scores (0–100 and 0–1), experience (≥ 0). Column types and lengths as specified."],
         ["Business-rule integrity", "A resume used in an application must belong to the applicant (composite foreign key). Only open jobs accept applications (enforced in the service and re-checked in a transaction). Status transitions follow the state machine (service layer). w_{1} + w_{2} = 1 by construction. The audit log has no UPDATE or DELETE privilege for the application role."],
@@ -222,6 +222,7 @@ UNF   RESUME_FLAT(resume_id, candidate_name, candidate_email, candidate_phone,
     d.h3("Indexing strategy")
     d.tbl(["Index", "Purpose", "Query served"], [
         ["B-tree on `app_user(email)` (unique)", "Login lookup", "Authentication"],
+        ["Unique `skill(lower(skill_name))`", "Skill names unique ignoring case", "UC-18, skill-master load"],
         ["`job(status)`, `job(recruiter_id)`", "Open-job filter; recruiter’s jobs", "Browse, recommendations, “my jobs”"],
         ["`application(job_id, match_score DESC)`", "Ranked shortlist without a sort", "UC-13, FR-6.1"],
         ["`application(candidate_id)`", "Candidate’s applications", "UC-10"],

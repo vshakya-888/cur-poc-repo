@@ -5,8 +5,11 @@ import re
 from datetime import date
 
 MAX_YEARS = 50.0
-_MONTHS = {m: i for i, m in enumerate(
-    "jan feb mar apr may jun jul aug sep oct nov dec".split(), start=1)}
+_MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august",
+                "september", "october", "november", "december"]
+_MONTHS = {name: i for i, name in enumerate(_MONTH_NAMES, start=1)}
+_MONTHS.update({name[:3]: i for i, name in enumerate(_MONTH_NAMES, start=1)})
+_MONTHS["sept"] = 9
 _DATE = r"(?:[A-Za-z]{3,9}\.?\s+)?(?:19|20)\d{2}|\d{1,2}/(?:19|20)\d{2}"
 _RANGE = re.compile(
     rf"(?P<start>{_DATE})\s*(?:-|\u2013|\u2014|to)\s*"
@@ -25,8 +28,8 @@ def _month_index(token: str, is_end: bool, today: date) -> int | None:
         return int(year) * 12 + int(month)
     parts = token.split()
     year = int(parts[-1])
-    if len(parts) == 2 and parts[0][:3] in _MONTHS:
-        return year * 12 + _MONTHS[parts[0][:3]]
+    if len(parts) == 2 and parts[0] in _MONTHS:      # whole word only: "Marketing 2018" is not March
+        return year * 12 + _MONTHS[parts[0]]
     return year * 12 + (12 if is_end else 1)       # year only: whole calendar year
 
 

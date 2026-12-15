@@ -13,9 +13,10 @@ are marked placeholders (yellow). See the companion documents for what remains.
 |---|---|
 | `MCSP232_Project_Report_...System.docx` | Complete editable report (Word) |
 | `MCSP232_Project_Report_...System.pdf` | Same report as PDF (rendered from the DOCX) |
+| `MCSP232_Revision_Corrections.docx/.pdf` | Concise list of the substantive corrections made in the revision |
+| `MCSP232_Guide_Confirmation_Items.docx/.pdf` | Specific points that need the project guide's confirmation |
+| `MCSP232_IGNOU_Compliance_Checklist.docx/.pdf` | Final compliance checklist (requirement, section/page, status) |
 | `MCSP232_Diagrams_Pack.pdf`, `MCSP232_Diagrams_PNG.zip` | All 30 figures, one per page / as PNG files |
-| `MCSP232_Compliance_Checklist.docx/.pdf` | Every IGNOU requirement with completion status |
-| `MCSP232_Remaining_Items_and_Placeholders.docx/.pdf` | Items needing personal data, guide approval, implementation or test evidence, plus placeholder register |
 
 ## Rebuilding
 
@@ -26,8 +27,8 @@ cd build
 python3 fig_dfd.py && python3 fig_struct.py && python3 fig_er.py && python3 fig_behav.py && python3 fig_class.py && python3 fig_ui.py
 python3 build.py              # report (iterates until page numbers are stable)
 python3 build_diagrams_pack.py
-python3 build_companion.py
-python3 verify.py && python3 verify2.py && python3 ooxml_check.py ../output/*.docx
+python3 build_review_docs.py
+python3 verify.py && python3 verify2.py && python3 verify_fidelity.py && python3 ooxml_check.py ../output/*.docx
 ```
 
 `build/c_*.py` hold the chapter text, `build/snippets/` the reference code and SQL printed in Chapter 4,
