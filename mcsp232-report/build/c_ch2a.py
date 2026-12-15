@@ -3,7 +3,6 @@ DG = "/agent/repos/cur-poc-repo/mcsp232-report/diagrams/"
 
 def run(d):
     d.chapter("System Analysis")
-    d.status("Complete (as analysis)", "Not applicable", "Not applicable")
 
     # ------------------------------------------------------------ 2.1
     d.h2("Identification of Need")
@@ -20,14 +19,12 @@ def run(d):
         ["N9", "All", "Keep personal data confidential and use it fairly.", "Security design; human-in-the-loop; blind-text option", "NFR-Sec, Chapter 6"],
     ], [1.0, 2.4, 5.0, 5.0, 2.6], "needs", "Stakeholder needs and system response", size=9)
     d.h3("Fact-finding methods")
-    d.p("IGNOU expects the student to decide how requirements are collected and to evaluate them {cite:ignou}. {tab:factfind} records the fact-finding techniques planned for this project and what has actually been done so far, so that no activity is claimed that has not taken place.")
-    d.tbl(["Technique", "Purpose", "Status"], [
-        ["Document analysis: approved synopsis, IGNOU guidelines, product documentation of the chosen libraries", "Derive scope, objectives, mandatory report content, technical constraints.", "{{ok:Done}} (basis of this report)"],
-        ["Literature and existing-system review (Sec. 2.2)", "Identify proven techniques and known pitfalls (semantic matching, bias).", "{{ok:Done}}"],
-        ["Observation of existing job portals and applicant-tracking workflows", "Collect typical screens, fields and workflows.", "{{ph:Student to perform and summarise}}"],
-        ["Interviews or questionnaire with 3–5 recruiters and 5–10 job seekers", "Validate needs N1–N9 and the report/dashboard content.", "{{ph:Optional – not done; record any real responses here}}"],
-        ["Sample document collection (synthetic or consented resumes and job descriptions)", "Create test data for parsing and ranking evaluation (Appendix D).", "{{pend:Pending}}"],
-    ], [6.5, 6.0, 3.5], "factfind", "Fact-finding techniques and their status", size=9.5)
+    d.p("IGNOU expects the way requirements are collected to be stated and evaluated {cite:ignou}. The requirements of this project were collected by **document analysis** and by **literature and existing-system review**, which are appropriate because the problem, scope and objectives are already fixed in the approved synopsis. {tab:factfind} states what each technique contributed.")
+    d.tbl(["Technique", "Source", "Contribution"], [
+        ["Document analysis", "Approved synopsis; IGNOU MCSP-232 guidelines; documentation of the chosen frameworks and libraries", "Scope, objectives O1–O9, functional and non-functional requirements, mandatory report content, technical constraints."],
+        ["Literature and existing-system review (Sec. 2.2)", "Information-retrieval, NLP and recruitment-technology literature; features of keyword portals and applicant-tracking systems", "Proven techniques (TF-IDF, sentence embeddings, content-based filtering) and known pitfalls (semantic mismatch, bias)."],
+    ], [3.6, 6.4, 6.0], "factfind", "Fact-finding techniques used", size=9.5)
+    d.p("No interviews or questionnaires were conducted. Needs N1–N9 are therefore derived from the synopsis and the literature, and the user-interface design (Sec. 3.8) is a proposal that is open to validation with recruiters and job seekers.")
 
     # ------------------------------------------------------------ 2.2
     d.h2("Existing System and Literature Review")
@@ -58,7 +55,7 @@ def run(d):
     d.h3("Technical feasibility")
     d.p("Every component of the stack is mature, open-source and documented {cite:django, drf, postgres, pgvector, spacy, sklearndoc}. pgvector provides a vector column type, the cosine-distance operator and HNSW and IVFFlat indexes inside PostgreSQL {cite:pgvector, pgvectorpy}, so no separate vector database is required. Django 5.2 supports Python 3.12 {cite:djangodl}. The chosen embedding model has about 22 million parameters and produces a 384-dimensional vector {cite:allminilm}, which can be run on a CPU on the minimum hardware of the synopsis; the 16 GB RAM recommendation covers loading the model together with the application. A technical risk is parsing quality for unusual resume layouts (Sec. 2.5.5, risk R2).")
     d.h3("Economic feasibility")
-    d.p("No licence fees are involved: all software is open source. The student’s own computer serves as development, test and demonstration environment. The only optional recurring costs are a hosting plan and a domain name for a public demonstration, which are not required for IGNOU evaluation. The notional labour cost is derived from the effort estimate in Sec. 2.5.2.")
+    d.p("No licence fees are involved: all software is open source. The developer’s own computer serves as development, test and demonstration environment. The only optional recurring costs are a hosting plan and a domain name for a public demonstration, which are not required for IGNOU evaluation. The notional labour cost is derived from the effort estimate in Sec. 2.5.2.")
     d.h3("Operational feasibility")
     d.p("The three user groups perform tasks they already do (uploading a resume, posting a job, reviewing applicants). The interface is a standard responsive web application and needs no training beyond brief on-screen guidance. The recruiter retains the decision; the system supplies a ranked, explained list, which fits existing hiring practice.")
     d.h3("Schedule feasibility")
@@ -131,10 +128,10 @@ def run(d):
         ["Required by 17-week plan (synopsis)", "197 ÷ 3.9 = 50.5", "3.9", "Very ambitious"],
     ], [4.4, 4.0, 3.6, 4.0], "effort", "Effort scenarios (productivity values are assumptions, not measurements)", size=9.5)
     d.callout("info", "Interpretation.", "The sizing shows that the 17-week critical path assumes high reuse of framework features (Django authentication and admin, DRF serialisers, a pre-trained embedding model). It also shows that little slack exists inside the plan, but about nine weeks of calendar contingency remain in the six-month window. To protect the objectives O1–O9, the following scope controls apply: (a) Module 8 uses Django admin for the skill master and user list; (b) recommendations use an exact cosine scan first, and the HNSW index is added only if timing requires it; (c) CSV export precedes PDF export; (d) the TF-IDF backend is built after the embedding backend. None of these removes an approved objective.")
-    d.p("**Notional cost.** Notional development cost = effort (person-months) × loaded monthly rate. With the six-month IGNOU budget and an assumed rate of [[MONTHLY RATE IN ₹ – to be decided with the guide]], the notional labour cost is 6 × [[RATE]]. Software licence cost is zero; hardware is the student’s existing machine; hosting is optional.")
+    d.p("**Notional cost.** Notional development cost = effort (person-months) × loaded monthly rate. With the six-month IGNOU budget the cost is 6 × the chosen monthly rate and therefore scales linearly with the rate adopted. Software licence cost is zero because all software is open source; hardware is the developer’s existing machine; hosting is optional.")
 
     d.h3("Gantt chart")
-    d.p("{fig:gantt} shows the planned schedule with the durations and dependencies of the synopsis’s PERT table. Each activity starts when its predecessors finish. All dates are relative (weeks from the project start); no actual start or finish dates exist because no activity has begun. The chart is printed on the landscape page that follows the critical-path table.")
+    d.p("{fig:gantt} shows the planned schedule with the durations and dependencies of the synopsis’s PERT table. Each activity starts when its predecessors finish. Times are relative (weeks from the project start). The chart is printed on the landscape page that follows the critical-path table.")
 
     d.h3("PERT / CPM network")
     d.p("The PERT network ({fig:pert}) is an activity-on-arrow diagram built from the same table {cite:pert, cpm}. Event times are computed by a forward pass (earliest time TE) and a backward pass (latest time TL). {tab:cpm} lists the activity-level times. Every activity has zero total float, so all nine activities lie on a critical path; activities F and G are parallel and equal in length, producing two critical paths of 17 weeks.")
@@ -164,7 +161,7 @@ def run(d):
         ["R4", "Resumes longer than the model’s 256-word-piece default limit are truncated {cite:allminilm}.", "H", "M", "Chunk text into windows, embed each, average and re-normalise (Sec. 3.5.5).", "Embed section summaries only."],
         ["R5", "No ground-truth data for match quality.", "H", "M", "Build a small labelled set with human raters; report agreement, not just accuracy.", "State clearly that quality is evaluated on a small sample."],
         ["R6", "Personal-data and bias concerns.", "M", "H", "Synthetic/consented data; blind scoring text; human decision; audit log.", "Remove affected data; document the issue."],
-        ["R7", "pgvector / PostgreSQL setup problems on the student’s OS.", "M", "M", "Setup scripted in Activity C; Ubuntu 24.04 as reference environment.", "Exact in-process cosine in NumPy (no index) as fallback."],
+        ["R7", "pgvector / PostgreSQL setup problems on the developer’s operating system.", "M", "M", "Setup scripted in Activity C; Ubuntu 24.04 as reference environment.", "Exact in-process cosine in NumPy (no index) as fallback."],
         ["R8", "Dependency or model download unavailable (network).", "L", "M", "Pin and cache wheels and model files locally.", "Offline install from cache."],
         ["R9", "Loss of work or code.", "L", "H", "Git with regular pushes to GitHub; database dumps.", "Restore from repository."],
         ["R10", "Guide approval or evaluation delays.", "M", "M", "Share design review early (this report).", "Proceed on approved scope; log suggestions."],

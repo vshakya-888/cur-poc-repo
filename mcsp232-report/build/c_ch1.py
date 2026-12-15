@@ -15,7 +15,6 @@ OBJ = [
 
 def run(d):
     d.chapter("Introduction and Objectives")
-    d.status("Complete (as design)", "Not started", "Not applicable")
 
     d.h2("Background and Motivation")
     d.p("Recruitment is one of the most data-intensive activities of an organisation. A single vacancy can attract hundreds of resumes in different layouts, file formats and writing styles. A recruiter must read, compare and shortlist them within a limited time, which makes manual screening slow, inconsistent and vulnerable to fatigue and unconscious bias. The risk of delegating screening to opaque automated tools is equally real: a widely reported experimental recruiting tool was withdrawn after it was found to disadvantage women {cite:dastin}, and a systematic study of vendors of algorithmic hiring assessments found that the way such tools are built, validated and checked for bias is often poorly documented {cite:raghavan}. A screening system should therefore be accurate enough to be useful, simple enough to be explained, and designed so that a human recruiter always takes the final decision.")
@@ -46,8 +45,8 @@ def run(d):
         ["O8", OBJ[7], "Module 7", "Chapter 7, Sec. 3.6.7"],
         ["O9", OBJ[8], "All", "Chapters 2, 4, 5; Appendix A"],
     ], [1.0, 8.2, 3.0, 3.8], "objectives", "Approved objectives and their realisation", size=9.5)
-    d.h3("Intended outcomes (design targets)")
-    d.p("The following outcomes are the targets against which the finished system will be judged. They are **targets**, not achieved results; the evidence for each is listed in Chapter 5 and is pending.")
+    d.h3("Acceptance criteria")
+    d.p("The system is designed to satisfy the following acceptance criteria. The tests that verify each of them are specified in Chapter 5.")
     d.bl([
         "A candidate can register, upload a PDF or DOCX resume and review the extracted skills, qualification and experience within one interactive session.",
         "For every job, a recruiter can obtain a ranked list of applicants with a numeric score and the matched and missing skills that explain it.",
@@ -113,26 +112,39 @@ def run(d):
 
     d.h2("Organisation of the Report")
     d.p("The report follows the order of topics prescribed in Section VI of the IGNOU guidelines {cite:ignou}. {tab:ignoumap} maps every required component to the chapter that satisfies it and states honestly whether the component can currently be satisfied in full.")
-    d.tbl(["IGNOU required component (Section VI.2)", "Where in this report", "Current status"], [
-        ["Table of contents with page numbering", "Front matter", "{{ok:Complete}}"],
-        ["Introduction / objectives", "Chapter 1", "{{ok:Complete}}"],
-        ["System analysis: identification of need", "Sec. 2.1", "{{ok:Complete}}"],
-        ["Project planning and scheduling (PERT and Gantt both); cost and effort estimation", "Sec. 2.5", "{{ok:Complete}} (planned schedule; no actuals)"],
-        ["Software requirement specifications (SRS)", "Sec. 2.6", "{{ok:Complete}}"],
-        ["Software-engineering paradigm applied", "Sec. 2.4", "{{ok:Complete}}"],
-        ["Data models: DFD, state / sequence / activity diagrams, ER, class and use-case diagrams; data dictionary", "Sec. 2.7, 2.8", "{{ok:Complete}}"],
-        ["System design: modularisation, data integrity and constraints, database design, procedural and object-oriented design", "Chapter 3", "{{ok:Complete}}"],
-        ["User-interface design", "Sec. 3.8", "{{ok:Complete}} as wireframes"],
-        ["Test cases (unit and system)", "Sec. 5.4–5.6", "{{ok:Test design complete}}"],
-        ["Coding: SQL for creation, data insertion and access rights; complete project coding with comments", "Chapter 4", "{{pend:Reference design only; code not written}}"],
-        ["Standardisation of coding, error handling, parameter passing, validation checks", "Sec. 4.4", "{{ok:Standards defined}} {{pend:not yet applied}}"],
-        ["Testing: techniques, strategies, plan, test reports, debugging and code improvement", "Chapter 5", "{{ok:Plan complete}} {{test:Reports pending}}"],
-        ["System security measures: database/data security, user profiles and access rights", "Chapter 6", "{{ok:Design complete}} {{pend:Not implemented}}"],
-        ["Reports (sample layouts) and screen dumps", "Chapter 7, Sec. 3.8", "{{ok:Layouts complete}} {{test:Screen dumps pending}}"],
-        ["Future scope and further enhancement", "Chapter 8", "{{ok:Complete}}"],
-        ["Bibliography, appendices, glossary", "Back matter", "{{ok:Complete}}"],
-        ["Approved proforma and proposal; guide bio-data; certificate of originality; CD of executables", "Part A, front matter, last page", "{{ph:Placeholders}}; CD {{pend:cannot exist yet}}"],
-    ], [7.6, 3.4, 5.0], "ignoumap", "Mapping of IGNOU report components to this report", size=9)
+    d.tbl(["IGNOU required component (Section VI.2)", "Where in this report"], [
+        ["Table of contents with page numbering", "Front matter"],
+        ["Introduction / objectives", "Chapter 1"],
+        ["System analysis: identification of need", "Sec. 2.1"],
+        ["Project planning and scheduling (PERT and Gantt charts); cost and effort estimation", "Sec. 2.5"],
+        ["Software requirement specifications (SRS)", "Sec. 2.6"],
+        ["Software-engineering paradigm applied", "Sec. 2.4"],
+        ["Data models: DFD, state / sequence diagrams, ER model, class, use-case and activity diagrams; data dictionary", "Sec. 2.7, 2.8"],
+        ["System design: modularisation, data integrity and constraints, database design, procedural and object-oriented design", "Chapter 3"],
+        ["User-interface design", "Sec. 3.8"],
+        ["Test cases (unit and system)", "Sec. 5.4–5.6"],
+        ["Coding: SQL for creation, data insertion and access rights; code with comments and descriptions", "Chapter 4"],
+        ["Standardisation of coding, error handling, parameter passing, validation checks", "Sec. 4.4"],
+        ["Testing: techniques, strategies, plan, debugging and code improvement", "Chapter 5"],
+        ["System security measures: database/data security, user profiles and access rights", "Chapter 6"],
+        ["Reports (sample layouts) and screen layouts", "Chapter 7, Sec. 3.8"],
+        ["Future scope and further enhancement", "Chapter 8"],
+        ["Bibliography, appendices, glossary", "Back matter"],
+        ["Approved proforma and proposal; guide bio-data; certificate of originality", "Part A; front matter"],
+    ], [10.5, 5.5], "ignoumap", "Mapping of IGNOU report components to this report", size=9.3)
+
+    d.h2("Project Status and Basis of the Content")
+    d.p("The report separates four kinds of statement so that the reader can tell what each rests on. **Proposed design** is what the system is designed to be; it is specified in this report but is not claimed to exist. **Documented functionality** is the behaviour the system must have, as set out in the requirements and module specifications. **Actual implementation** is the software artefacts that have been written: the database scripts and the reference source code of Chapter 4. **Actual verification** is what has genuinely been run and observed. {tab:evidence} records the position for each aspect of the project.")
+    d.tbl(["Aspect", "Proposed design / documented functionality", "Actual implementation", "Actual verification"], [
+        ["Requirements and analysis models (Ch. 2)", "Specified from the approved synopsis: SRS, DFD, UML and ER models, data dictionary.", "–", "Checked for consistency against the synopsis and the IGNOU guidelines."],
+        ["Architecture and deployment (Sec. 3.2, Ch. 6)", "Three-tier design with Nginx, Gunicorn, Django and PostgreSQL.", "Nginx and Django security-settings excerpts written.", "The Nginx excerpt passes the `nginx -t` syntax test; the settings excerpt is syntax-checked. The system has not been deployed."],
+        ["Database (Sec. 3.4, 4.2)", "13 tables with keys, constraints, views and roles.", "SQL scripts for schema, seed data, views and roles.", "Executed on PostgreSQL 16 with pgvector: all objects were created without error and the integrity rules were probed on sample rows."],
+        ["Core algorithms (Sec. 3.5)", "Parsing pipeline, TF-IDF and embedding vectorisation, weighted skill overlap, match score, ranking, recommendation.", "Reference source for scoring, experience computation, resume validation and extraction, access control, application service and vector pre-filter (Sec. 4.3).", "Syntax-checked with Python 3.12; the scoring and experience modules were run on sample inputs. No unit-test suite has been run; the framework-dependent modules were not executed."],
+        ["Application modules 1–8 (Sec. 3.6)", "Module specifications with process logic and validation.", "Beyond the components above, the application code is not part of this report.", "No application-level results are reported."],
+        ["User interface (Sec. 3.8, Ch. 7)", "Wireframes and report layouts.", "–", "No screenshots are included."],
+        ["Test cases (Ch. 5)", "111 test cases with expected results, derived from the requirements.", "Specifications only.", "No test execution results are reported."],
+        ["Match-quality evaluation (Sec. 5.7)", "Evaluation protocol.", "–", "Not performed; no accuracy figures are reported."],
+    ], [3.3, 4.9, 3.9, 3.9], "evidence", "Basis of each part of the report", size=8.6)
 
     d.h2("Reading Conventions")
-    d.p("Chapter and section numbers are used for cross-references (for example, “Sec. 3.5.7”). Figures and tables are numbered by chapter. Requirement identifiers are FR-n (functional, from the synopsis, with sub-requirements FR-n.m) and NFR-n; use cases are UC-nn; data flows are Fnn; processes are n.0; data stores are Dn; test cases are TC-xxx-nn. A trailing asterisk on a database column or table (for example `is_active *`) marks a **design refinement** that is not in the approved synopsis; all such refinements are listed and justified in Appendix A.")
+    d.p("Chapter and section numbers are used for cross-references (for example, “Sec. 3.5.7”). Figures and tables are numbered by chapter. Requirement identifiers are FR-n (functional, from the synopsis, with sub-requirements FR-n.m) and NFR-n; use cases are UC-nn; data flows are Fnn; processes are n.0; data stores are Dn; test cases are TC-xxx-nn. A trailing asterisk on a database column or table (for example `is_active *`) marks a refinement that is not in the approved synopsis; all such refinements are listed and justified in Appendix A.")

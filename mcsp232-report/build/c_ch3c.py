@@ -31,7 +31,6 @@ def run(d):
         ["Tables", "app_user, candidate_profile, recruiter, organization."],
         ["Validation and errors", "Duplicate e-mail → field error; weak password → list of failed rules; wrong credentials → one generic message; inactive account → explicit message; unauthenticated → redirect to login; wrong role → HTTP 403; repeated attempts → HTTP 429."],
         ["Security", "Salted password hashing; CSRF protection on forms and session-authenticated API calls; secure, HttpOnly session cookie; generic error messages to avoid user enumeration."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 2 – Resume Upload and Parsing (NLP)")
@@ -45,7 +44,6 @@ def run(d):
         ["Tables", "candidate_profile, resume, resume_skill, skill (read)."],
         ["Validation and errors", "File type / signature / size; empty or image-only document; model unavailable; database failure → full rollback and file deletion."],
         ["Security", "Generated file names; storage outside the web root; no execution of uploaded content; downloads only through an authorised view."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 3 – Job Posting and Management")
@@ -59,7 +57,6 @@ def run(d):
         ["Tables", "job, job_skill, skill (read), recruiter."],
         ["Validation and errors", "Mandatory fields; weight in (0, 1]; no duplicate skill; at least one skill before publishing; only the owner may edit (403 otherwise)."],
         ["Security", "Object-level permission `IsJobOwner`; escaped output of free text."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 4 – Matching and Screening Engine (ML core)")
@@ -73,7 +70,6 @@ def run(d):
         ["Tables", "application (scores written), job, job_skill, resume, resume_skill, system_config (read)."],
         ["Validation and errors", "Missing embedding → generated on the fly; vector of unexpected length → error; job without skills → WSO defined as 0 and a warning; scores outside [0, 100] impossible by construction (asserted)."],
         ["Security", "Called only from server-side services after the RBAC check; not exposed as a public endpoint for arbitrary pairs."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}; match quality {{test:not evaluated}}."],
     ])
 
     d.h3("Module 5 – Job Recommendation Engine (ML)")
@@ -87,7 +83,6 @@ def run(d):
         ["Tables", "recommendation, job, job_skill, resume, resume_skill, application (to exclude applied jobs)."],
         ["Validation and errors", "No resume → cold-start branch with notice; no suitable job → explanatory message; index unavailable → exact scan."],
         ["Security", "A candidate can read only his or her own recommendations."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 6 – Application Tracking")
@@ -101,7 +96,6 @@ def run(d):
         ["Tables", "application, job, resume, audit_log."],
         ["Validation and errors", "Closed job or duplicate → 409/400; foreign resume → 403; illegal transition → 400; not the job’s recruiter → 403."],
         ["Security", "Object-level checks; every status change audited."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 7 – Reports and Dashboard")
@@ -115,7 +109,6 @@ def run(d):
         ["Tables / views", "application, job, job_skill, resume_skill, skill (via views)."],
         ["Validation and errors", "Unknown job or no data → empty report with message; unauthorised job → 403."],
         ["Security", "Reports limited to the recruiter’s own jobs; read-only database role."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     d.h3("Module 8 – Administration")
@@ -129,7 +122,6 @@ def run(d):
         ["Tables", "skill, app_user, system_config, audit_log."],
         ["Validation and errors", "Duplicate skill or alias; deleting a skill in use is refused; weights outside range."],
         ["Security", "Accessible only to role admin; audit log append-only (no UPDATE/DELETE privilege)."],
-        ["Status", "{{ok:Design complete}} {{pend:Not implemented}} {{test:Not tested}}"],
     ])
 
     # -------------------------------------------------------- 3.7
@@ -196,7 +188,7 @@ def run(d):
         ["S18 – S21", "Skill master, users, weights, audit log", "Administrator", "8.0", "{fig:wf_admin}"],
         ["S22", "Error pages (403, 404, 500)", "All", "–", "–"],
     ], [2.0, 6.2, 2.6, 2.0, 3.2], "screens", "Screen inventory", size=9.3)
-    d.p("{fig:wf_login} to {fig:wf_admin} are low-fidelity **wireframes**: design drawings prepared before development. They are not screenshots and all values in them are placeholders. The screen dumps of the implemented system are pending (Chapter 7).")
+    d.p("{fig:wf_login} to {fig:wf_admin} are low-fidelity **wireframes**: design drawings of the proposed screens. Their field values are illustrative. They show layout, controls and validation; they are not captured screens of a running system.")
     for fn, key, cap in [
         ("wf_login.png", "wf_login", "Wireframe W1 – registration and login"),
         ("wf_cand_dash.png", "wf_cdash", "Wireframe W2 – candidate dashboard"),
@@ -236,7 +228,7 @@ def run(d):
         ["GET, PUT", "/api/admin/config/weights/", "Administrator", "Read / set w_{1}", "200, 400"],
         ["GET", "/api/admin/audit-log/", "Administrator", "Filtered audit log", "200"],
     ], [2.4, 5.4, 2.6, 3.7, 1.9], "api", "REST API endpoints", size=8.4)
-    d.p("**Illustrative request and response** for applying to a job (field values are placeholders, not output of an implemented system):")
+    d.p("**Illustrative request and response** for applying to a job (field values are examples of the message format):")
     d.code("""
 POST /api/applications/            (Cookie: sessionid=...; X-CSRFToken: ...)
 { "job_id": 12, "resume_id": 7 }

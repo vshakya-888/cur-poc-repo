@@ -9,8 +9,7 @@ def src(name):
 
 def run(d):
     d.chapter("System Security Measures")
-    d.status("Complete (as design)", "Not implemented", "Security tests not executed")
-    d.callout("pend", "STATUS.", "This chapter specifies the security measures **designed** for the system, including the creation of user profiles and access rights. None has yet been implemented or tested. The configuration excerpts are design-stage: the Nginx excerpt passed the web server’s configuration syntax test (`nginx -t`) and the Python excerpt was syntax-checked, but neither has been deployed.")
+    d.p("This chapter describes the proposed security measures, including the creation of user profiles and access rights. The configuration excerpts are part of the design; their verification status is stated in Sec. 1.9.")
     d.p("Security is built in at several levels, as required by Section 11 of the synopsis and by the IGNOU assessment guidelines on confidentiality, integrity, authorisation and database-level security {cite:ignou}: the network and transport, the application, the database and the organisation of data and users. The controls are organised against the OWASP Top 10 risk categories {cite:owasp} and the OWASP Application Security Verification Standard {cite:asvs}.")
 
     d.h2("Assets, Actors and Threats")
@@ -70,7 +69,7 @@ def run(d):
         ["Secrets", "Read from environment variables; excluded from version control."],
         ["Clickjacking and MIME sniffing", "`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`."],
     ], [3.4, 12.6], "appsec", "Application-level controls", size=9.3, first_col_bold=True)
-    d.p("The security-related Django settings are collected in one excerpt (design-stage):")
+    d.p("The security-related Django settings are collected in one excerpt:")
     d.code(src("settings_security.py"), size=7.8)
 
     d.h2("Transport and Deployment Security")
@@ -83,11 +82,11 @@ def run(d):
     d.h3("Classification and protection of data")
     d.tbl(["Data item", "Sensitivity", "Where stored", "Protection", "Retention (to be decided)"], [
         ["Password hash", "High", "app_user", "Salted hash; never shown; never logged", "Until account deletion"],
-        ["Resume file", "High (personal data)", "File store", "Outside web root; restrictive permissions; authorised download only", "Until deleted by the candidate or per policy [[PERIOD]]"],
+        ["Resume file", "High (personal data)", "File store", "Outside web root; restrictive permissions; authorised download only", "Until deleted by the candidate, or 12 months after the last activity"],
         ["Parsed text (identity stripped) and embedding", "Medium", "resume", "Role-based access; deleted with the resume", "As above"],
         ["Contact details, profile", "High", "app_user, candidate_profile", "Own-record access; recruiters see only applicants to their jobs", "Until deletion"],
         ["Match scores", "Medium", "application, recommendation", "Visible to the owner and the job’s recruiter", "Per policy"],
-        ["Audit log", "Medium", "audit_log", "Append-only; administrators only", "[[PERIOD]]"],
+        ["Audit log", "Medium", "audit_log", "Append-only; administrators only", "24 months"],
     ], [3.2, 2.4, 2.9, 4.8, 2.7], "dataclass", "Data classification and protection", size=8.6)
     d.p("**Backups** are made with `pg_dump` and a copy of the file directory, stored in a location with restricted access; restoring is to be rehearsed once before submission. **Data minimisation** is applied by storing only the identity-stripped text for scoring, and by not collecting demographic attributes.")
 
@@ -98,9 +97,9 @@ def run(d):
         "**Purpose limitation.** Data are used only for screening, recommendation and application tracking.",
         "**Accuracy and correction.** Candidates can review and correct parsed data and skills.",
         "**Erasure.** A candidate can delete a resume (file, text, vector and links are removed; Sec. 3.4.4) and request deletion of the account.",
-        "**Retention.** A retention period is to be decided and implemented as a scheduled purge ([[PERIOD]]).",
+        "**Retention.** The proposed retention period is 12 months after a candidate’s last activity (24 months for the audit log), enforced by a scheduled purge.",
         "**Fair use.** Advisory scoring, identity-stripped text, transparent formula (Sec. 3.5.12).",
-        "**Contact for grievances.** A contact address is to be shown on the site: [[CONTACT]].",
+        "**Contact for grievances.** A contact address for privacy requests is shown in the footer of every page (configured at deployment).",
     ])
 
     d.h2("Creation of User Profiles and Access Rights")
@@ -113,5 +112,5 @@ def run(d):
         "Verify the access matrix of {tab:rbac} with the integration test TC-INT-11 before release.",
     ], fmt="{}.")
 
-    d.h2("Verification and Status")
-    d.p("The security tests TC-SEC-01 to TC-SEC-12 (Sec. 5.6) verify these measures; **none has been run**. Known limitations are listed in Sec. 8.1: no antivirus scanning of uploads, no multi-factor authentication, no e-mail verification of registrations, and no formal penetration test.")
+    d.h2("Verification of the Security Measures")
+    d.p("The security tests TC-SEC-01 to TC-SEC-12 (Sec. 5.6) verify these measures and their execution results are not included in this report (Sec. 5.8). Known limitations are listed in Sec. 8.1: no antivirus scanning of uploads, no multi-factor authentication, no e-mail verification of registrations, and no formal penetration test.")

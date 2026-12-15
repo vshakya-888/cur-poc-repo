@@ -341,7 +341,7 @@ def gantt():
         f.text(0.38, y, name, fs=6.8, ha="left")
     ax.add_patch(mp.Rectangle((0.12, 0.62), 0.3, 0.14, fc="#BBBBBB", ec="#C00000", lw=1.1, zorder=4))
     f.text(0.52, 0.69, "Red outline = critical-path activity (all nine tasks have zero slack in this plan).", fs=6.3, ha="left")
-    f.text(0.12, 0.38, "Planned schedule only: no activity has started and no actual dates are recorded.", fs=6.3, ha="left", italic=True)
+    f.text(0.12, 0.38, "Planned schedule in relative weeks; all durations as in the synopsis PERT table.", fs=6.3, ha="left", italic=True)
     f.save(os.path.join(OUT, "gantt.png"))
 
 

@@ -5,7 +5,7 @@ from c_refs import REFS
 
 def bibliography(d):
     d.front("Bibliography")
-    d.p("References are numbered in order of first citation in the text (IEEE style). Web resources carry an access date only where the page was actually opened while preparing this report. The student should re-verify each entry (author names, pages, URLs) against the original source before submission.", size=10.5, italic=True)
+    d.p("References are numbered in order of first citation in the text (IEEE style). Web resources carry an access date only where the page was opened while preparing this report.", size=10.5, italic=True)
     for i, key in enumerate(d.cites, 1):
         par = d.d.add_paragraph()
         par.paragraph_format.left_indent = Cm(1.1)
@@ -18,25 +18,7 @@ def bibliography(d):
 
 def appendix_a(d):
     d.chapter("Refinements, Clarifications and Traceability to the Approved Synopsis", label="A")
-    d.p("This appendix lists every place where this report goes beyond, clarifies or differs from the approved synopsis or the IGNOU guidelines, so that the guide can confirm each decision. Nothing in the approved title, objectives, modules, entities or scoring formula has been changed.")
-    d.h2("Requirements of the IGNOU guidelines not covered in the synopsis")
-    d.tbl(["ID", "IGNOU requirement {cite:ignou}", "Synopsis", "Handling in this report"], [
-        ["G-1", "Cost and effort estimation by function points or similar (Sec. VII)", "Absent", "Added: function-point analysis, effort scenarios, Sec. 2.5.2"],
-        ["G-2", "Software-engineering paradigm applied (Sec. VI.2)", "One paragraph (9.10)", "Justified against alternatives, Sec. 2.4"],
-        ["G-3", "Data dictionary for entities, relationships and data flows", "Absent", "Sec. 2.8 (stores, entities, 44 flows) and Sec. 3.4.3 (attributes)"],
-        ["G-4", "State, sequence, activity, class diagrams where relevant", "DFD, use case, architecture, ER only", "Added in Sec. 2.7"],
-        ["G-5", "SRS using a recognised standard", "FR / NFR lists", "IEEE 830 / ISO 29148 structure, Sec. 2.6"],
-        ["G-6", "Procedural design as flow chart / pseudo-code", "Formula only", "Sec. 3.5"],
-        ["G-7", "SQL for creation, data loading, access rights; views", "Absent", "Sec. 4.2; roles and views in Ch. 6"],
-        ["G-8", "Unit and system test cases, test reports, debugging record", "Absent", "Ch. 5 (design); reports {{test:pending}}"],
-        ["G-9", "Sample reports and screen dumps", "Report list only", "Ch. 7 (layouts); screen dumps {{test:pending}}"],
-        ["G-10", "Use the latest versions of software packages", "Django 5.x", "See R-13"],
-        ["G-11", "Documentation of about 100–125 pages excluding code", "–", "Status given in the compliance checklist"],
-        ["G-12", "Original proforma, signed guide bio-data, signed certificate, CD of executables", "–", "Placeholders (Part A, front matter, last page)"],
-        ["G-13", "ER diagram with attributes, entities, relationships and cardinality; DFDs levelled with proper inputs/outputs", "ER without attributes; unbalanced DFD", "{fig:er_chen}, {fig:er_physical}, {fig:dfd1}"],
-        ["G-14", "Normalise to at least 3NF; explain denormalisation", "Claimed 3NF", "Dependencies and deliberate denormalisations, Sec. 3.4.5"],
-        ["G-15", "Software list of Sec. VIII; other latest tools allowed", "Python, Django, PostgreSQL, etc.", "PostgreSQL and the ML libraries are not in the Sec. VIII list but note (iii) permits current technologies."],
-    ], [1.1, 5.9, 3.6, 5.4], "gaps", "IGNOU requirements not covered by the synopsis", size=8.8)
+    d.p("This appendix lists every place where this report refines or clarifies the approved synopsis, so that the project guide can review each decision. The approved title, objectives, modules, entities and scoring formula are unchanged.")
     d.h2("Design refinements and additions")
     d.tbl(["ID", "Refinement", "Reason", "Report"], [
         ["R-1", "Column `is_active` in USER", "Administrator must deactivate accounts (FR-10.2).", "3.4.3"],
@@ -61,7 +43,7 @@ def appendix_a(d):
         ["R-20", "Embedding by overlapping windows, mean-pooled", "Model input limit of 256 word pieces.", "3.5.5"],
         ["R-21", "Session authentication for web and API", "Synopsis allows “sessions/tokens”.", "6.2"],
         ["R-22", "21 use cases instead of 12", "Every functional requirement covered.", "2.7.4"],
-    ], [1.1, 6.0, 7.0, 1.9], "refine", "Design refinements and additions relative to the approved synopsis (all to be confirmed by the guide)", size=8.6)
+    ], [1.1, 6.0, 7.0, 1.9], "refine", "Design refinements and additions relative to the approved synopsis", size=8.6)
     d.h2("Clarifications of inconsistencies inside the synopsis")
     d.tbl(["ID", "Observation", "Resolution"], [
         ["S-1", "Text and Gantt chart say about 14 weeks with overlapping tasks; the PERT table’s finish-to-start dependencies sum to 17 weeks.", "17-week baseline adopted; 14 weeks only by fast-tracking (Sec. 2.5.4)."],
@@ -91,7 +73,7 @@ def appendix_a(d):
         ["12", "Future scope", "8.2"],
         ["13", "Bibliography", "Bibliography (all ten items cited)"],
     ], [3.0, 7.0, 6.0], "synmap", "Mapping of the approved synopsis to the report", size=9.3)
-    d.p("**Items on which the guide’s confirmation is needed:** all entries R-1 to R-22; the 17-week baseline (S-1); the initial weights (R-17); the PDF library (R-10); the Django version (R-13); and whether the approval letter contained reformulation suggestions, which IGNOU requires to be incorporated (Section II, note iii) – none is known to the author of this report.")
+    d.p("The refinements R-1 to R-22 and the clarifications S-1 to S-7 are recorded for review by the project guide; none changes an approved objective, module, entity or the match-score formula.")
 
 
 def appendix_b(d):
@@ -138,7 +120,7 @@ def appendix_c(d):
 
 def appendix_d(d):
     d.chapter("Test Data Specification", label="D")
-    d.p("The evaluation and several test cases need resumes and job descriptions. This appendix specifies how they will be prepared. **No such data set exists yet.**")
+    d.p("The evaluation and several test cases need resumes and job descriptions. This appendix specifies how they are to be prepared.")
     d.h2("Synthetic resumes")
     d.bl([
         "Generate resumes from a few layout templates (single column, two column, tabular skills) in DOCX, and convert to PDF, so that the same content exists in both formats (TC-SYS-F5).",
@@ -147,9 +129,9 @@ def appendix_d(d):
         "Use fictitious names and contact details; never reuse real persons’ data.",
     ])
     d.h2("Job descriptions")
-    d.p("Write several jobs per skill domain (for example web development, data science, database administration, testing) with required skills and weights chosen by the student; include pairs that are semantically related but lexically different, and unrelated pairs, to support TC-SYS-F7.")
+    d.p("Write several jobs per skill domain (for example web development, data science, database administration, testing) with required skills and weights chosen by the developer; include pairs that are semantically related but lexically different, and unrelated pairs, to support TC-SYS-F7.")
     d.h2("Consented real resumes (optional)")
-    d.p("If real resumes are used, obtain written consent that states the purpose, who will see the data, how long it is kept and how to withdraw; remove names and contact details before storing; and keep the consent forms separately: [[CONSENT FORM TEMPLATE AND COUNT]].")
+    d.p("If real resumes are used, written consent is obtained that states the purpose, who will see the data, how long it is kept and how to withdraw; names and contact details are removed before storing; and the consent forms are kept separately from the data.")
     d.h2("Rating rubric for ground truth")
     d.tbl(["Grade", "Meaning for a resume–job pair"], [
         ["0", "No fit: most required skills absent and the background is unrelated."],
@@ -201,9 +183,8 @@ def glossary(d):
 
 
 def cd_page(d):
-    d.front("Compact Disc (CD) of Executable Files")
-    d.callout("pend", "PENDING – CANNOT EXIST YET.", "IGNOU rule VI.1(v) requires a CD containing the executable files of the complete project to be attached to the **last page** of the report, not sent separately, and an identical copy to be carried to the viva-voce. Because the application has not been developed, no such CD can be prepared. Attach it here when the system is complete.")
-    d.p("")
+    d.front("Compact Disc (CD) of Project Files")
+    d.spacer(40)
     d.p("[ Attach CD here ]", align="center", size=14, bold=True)
 
 

@@ -67,7 +67,7 @@ class Wire:
         self.f.text(3.15, 0.1, text, fs=5.2, italic=True, color="#777777")
 
     def save(self, name):
-        self.note("Design wireframe (mock-up). Not a screenshot of an implemented system; all values are placeholders.")
+        self.note("Wireframe: design drawing of the proposed screen; field values are illustrative.")
         self.f.save(os.path.join(OUT, name))
 
 

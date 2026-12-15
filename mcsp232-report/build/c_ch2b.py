@@ -117,7 +117,7 @@ def run(d):
     ], W, "fr_m8", "Module 8 – Administration (FR-10)", size=9, align=["left", "left", "center", "center", "left"])
 
     d.h3("Non-functional requirements")
-    d.p("The five non-functional requirements of the synopsis (performance, security, usability, maintainability and scalability, reliability) are specified measurably in {tab:nfr}. Numeric thresholds marked “proposed” are **targets** chosen at design time for the reference machine of Sec. 1.7; they must be confirmed with the guide and measured in the system tests (Sec. 5.6). Quality characteristics follow ISO/IEC 25010 {cite:iso25010}.")
+    d.p("The five non-functional requirements of the synopsis (performance, security, usability, maintainability and scalability, reliability) are specified measurably in {tab:nfr}. Numeric thresholds marked “proposed” are **targets** chosen at design time for the reference machine of Sec. 1.7; they are to be measured in the system tests (Sec. 5.6). Quality characteristics follow ISO/IEC 25010 {cite:iso25010}.")
     d.tbl(["ID", "Quality", "Requirement (measure)", "Verification"], [
         ["NFR-1", "Performance", "Scoring and ranking all applicants of one job (a few hundred resumes) completes within a few seconds (synopsis). Proposed target: ≤ 5 s for 500 applicants, because embeddings are precomputed.", "TC-SYS-P1"],
         ["NFR-2", "Performance", "Proposed target: a typical two-page resume is uploaded, parsed and embedded in ≤ 15 s on the reference machine.", "TC-SYS-P2"],

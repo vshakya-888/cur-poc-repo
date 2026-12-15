@@ -8,7 +8,6 @@ def build(d):
     importlib.reload(c_front)
     # ---- cover section (no header / footer)
     c_front.cover(d)
-    c_front.notice(d)
     # ---- Part A: approved proposal (footer A-n)
     d.new_section(fmt="decimal", start=1, unlink=True, footer_prefix="A-")
     c_front.proforma_pages(d)

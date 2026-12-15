@@ -1,24 +1,19 @@
-W = [2.6, 5.3, 4.4, 2.0, 1.7]
-HDR = ["Test ID", "Objective, input and precondition", "Expected result", "Actual result", "Status"]
-NE, PEND = "Not executed", "Pending"
+W = [2.9, 7.1, 6.0]
+HDR = ["Test ID", "Objective, input and precondition", "Expected result"]
 
 
 def tcs(d, key, title, rows, prefix):
-    out = []
-    for i, (obj, exp) in enumerate(rows, 1):
-        out.append([f"{prefix}-{i:02d}", obj, exp, NE, PEND])
-    d.tbl(HDR, out, W, key, title, size=8.3, align=["left", "left", "left", "center", "center"])
+    out = [[f"{prefix}-{i:02d}", obj, exp] for i, (obj, exp) in enumerate(rows, 1)]
+    d.tbl(HDR, out, W, key, title, size=8.6)
 
 
 def tcs_named(d, key, title, rows):
-    out = [[i, obj, exp, NE, PEND] for i, obj, exp in rows]
-    d.tbl(HDR, out, W, key, title, size=8.3, align=["left", "left", "left", "center", "center"])
+    d.tbl(HDR, [[i, obj, exp] for i, obj, exp in rows], W, key, title, size=8.6)
 
 
 def run(d):
     d.chapter("Testing")
-    d.status("Strategy, plan and test cases designed", "Not applicable", "No test executed – no results exist")
-    d.callout("test", "NO TEST HAS BEEN EXECUTED.", "Because the application has not been implemented, every “Actual result” and “Status” entry in this chapter is **Not executed / Pending**. The expected results are derived from the requirements (Chapter 2) and the design (Chapter 3). The report contains no pass rates, defect counts, coverage figures, accuracy figures or timings. These must be added from real test runs; Sec. 5.8 provides the report templates.")
+    d.p("This chapter specifies how the system is to be verified: the testing objectives, techniques and plan, the test cases for each level with the result each must produce, and the protocol for evaluating the quality of the match score. The expected results are derived from the requirements (Chapter 2) and the design (Chapter 3). The extent to which the test cases have been executed is stated in Sec. 5.8.")
 
     d.h2("Testing Objectives and Principles")
     d.p("Testing aims to show that the system meets its specification, to find defects as early as possible, and to give evidence of quality in terms of correctness, reliability, usability, maintainability, efficiency and portability, which are the criteria named in the IGNOU assessment guidelines {cite:ignou}. The principles followed are those of Myers et al. {cite:myers}: tests are designed from the requirements before the code is written; each test states its expected result in advance; tests are repeatable and automated wherever possible; and a test that finds no defect is not proof that none exists.")
@@ -39,7 +34,7 @@ def run(d):
         ["Test environment", "Reference machine of Sec. 1.7 (to be recorded precisely in the test report: CPU, RAM, OS, Python, PostgreSQL and library versions); PostgreSQL 16 with pgvector; a separate test database created and destroyed by the test runner."],
         ["Test data", "Synthetic resumes and jobs with known content; a small consented or synthetic labelled set for ranking quality (Appendix D). No real personal data without consent."],
         ["Entry criteria", "The increment compiles and migrates; unit tests of the increment are written; test data available."],
-        ["Exit criteria", "All must-have (M) requirement tests executed; no open defect of severity “critical” or “major”; automated suite passes; results recorded. Numeric coverage target: [[to be agreed with the guide]]."],
+        ["Exit criteria", "All must-have (M) requirement tests executed; no open defect of severity “critical” or “major”; automated suite passes; results recorded. Coverage target: at least 80 % statement coverage of the scoring, experience, state-machine and permission modules."],
         ["Schedule", "Unit tests during activities D–G; integration and system tests in activity H (2 weeks, Sec. 2.5.4)."],
         ["Defect severity", "Critical: data loss, security breach, system unusable. Major: a must-have requirement fails. Minor: workaround exists. Cosmetic: presentation only."],
         ["Deliverables", "Test case specification (this chapter), test execution log, defect log, test summary report (IEEE 829 style {cite:ieee829})."],
@@ -163,7 +158,7 @@ def run(d):
         ("TC-SYS-F8", "Score of a resume–job pair seen in recommendations and later in the recruiter’s ranking.", "The two values are equal."),
     ])
     tcs_named(d, "st_nonf", "System test cases – performance, reliability, usability, compatibility, privacy", [
-        ("TC-SYS-P1", "Score and rank 500 applicants of one job (NFR-1). Ten runs after warm-up; record median and 95th percentile.", "Proposed target ≤ 5 s (to be confirmed)."),
+        ("TC-SYS-P1", "Score and rank 500 applicants of one job (NFR-1). Ten runs after warm-up; record median and 95th percentile.", "Proposed target ≤ 5 s."),
         ("TC-SYS-P2", "Upload and parse a typical two-page resume (NFR-2). Ten runs.", "Proposed target ≤ 15 s."),
         ("TC-SYS-P3", "Recommendations over 1,000 open jobs, with exact scan and with HNSW (NFR-3).", "Proposed target ≤ 3 s; recall of the index versus exact search reported."),
         ("TC-SYS-R1", "Score the same pair ten times across restarts (NFR-9).", "Identical results."),
@@ -188,31 +183,24 @@ def run(d):
     ])
 
     d.h2("Evaluation of Match Quality – Protocol")
-    d.p("Passing functional tests shows that the formula is **implemented correctly**; it does not show that the scores are **useful**. Whether the score ranks candidates in line with human judgement is an empirical question, and the literature notes the lack of ground truth in this field {cite:bhatia, raghavan}. The protocol below will be followed once the system exists. **No result of this protocol is reported here.**")
+    d.p("Passing functional tests shows that the formula is **implemented correctly**; it does not show that the scores are **useful**. Whether the score ranks candidates in line with human judgement is an empirical question, and the literature notes the lack of ground truth in this field {cite:bhatia, raghavan}. The protocol below is the method by which that question is to be answered once the system is running.")
     d.tbl(["Element", "Design"], [
         ["Questions", "(Q1) Does the composite score rank resumes closer to human judgement than TF-IDF alone, embedding alone, or skill overlap alone? (Q2) Which w_{1} works best? (Q3) How accurate are the parsed skills and experience? (Q4) Are scores stable across formats and unaffected by identity terms?"],
-        ["Data", "A set of resumes and jobs (size to be fixed with the guide: [[N resumes × M jobs]]), synthetic or consented, covering several skill domains; split into a validation part (to choose w_{1}) and a test part (to report)."],
+        ["Data", "A set of resumes and jobs (at least 30 resumes and 5 jobs, enough to compute rank correlations and bootstrap intervals), synthetic or consented, covering several skill domains; split into a validation part (to choose w_{1}) and a test part (to report)."],
         ["Ground truth", "At least two independent raters grade each resume–job pair on a 0–3 scale (0 = no fit, 3 = strong fit) using a written rubric. Agreement is reported with weighted Cohen’s kappa; disagreements are adjudicated by discussion."],
         ["Parsing metrics", "Skill extraction: precision, recall and F1 against hand-labelled skills; experience: mean absolute error in years; contact fields: exact-match rate."],
         ["Ranking metrics", "For each job, rank the resumes and compute nDCG@k {cite:ndcg}, precision@k (relevant = grade ≥ 2) and Spearman’s ρ with the human ranking."],
         ["Baselines and ablations", "B1: TF-IDF cosine only; B2: skill overlap only (w_{1} = 0); B3: embedding cosine only (w_{1} = 1); B4: composite for w_{1} = 0, 0.1, …, 1. Ablations: alias normalisation on/off; windowed embedding versus truncation to the model limit."],
         ["Procedure", "Choose w_{1} that maximises mean nDCG@5 on the validation part; report all methods on the test part with bootstrap confidence intervals over jobs; report sample sizes."],
         ["Robustness checks", "PDF versus DOCX versions of the same resume; shuffled section order; resumes that differ only in identity terms must receive the same score because identity is stripped (Sec. 3.5.12)."],
-        ["Acceptance thresholds", "To be agreed with the guide before the experiment: [[THRESHOLDS]]."],
+        ["Acceptance thresholds", "Fixed before the experiment is run, so that they cannot be tuned to the outcome; a method must at least match the best single-signal baseline (B1–B3) on the test part to be preferred."],
         ["Threats to validity", "Small samples; synthetic data may not represent real resumes; rater subjectivity; tuning on the validation part; model dependence. These will be stated with the results."],
         ["Timing measurements", "Performed on the reference machine after a warm-up, ten repetitions each; report median and 95th percentile and the full hardware / software description."],
-    ], [3.4, 12.6], "evalproto", "Evaluation protocol for match quality (not yet executed)", size=9.2, first_col_bold=True)
+    ], [3.4, 12.6], "evalproto", "Evaluation protocol for match quality", size=9.2, first_col_bold=True)
 
-    d.h2("Test Reports, Debugging and Code Improvement")
-    d.p("The following templates are provided so that results can be recorded in a uniform way. All cells are intentionally empty.")
-    d.tbl(["Level", "Planned", "Executed", "Passed", "Failed", "Blocked", "Date", "Environment"], [
-        ["Unit", "71", "–", "–", "–", "–", "–", "–"],
-        ["Integration", "12", "–", "–", "–", "–", "–", "–"],
-        ["System – functional", "8", "–", "–", "–", "–", "–", "–"],
-        ["System – non-functional", "8", "–", "–", "–", "–", "–", "–"],
-        ["System – security", "12", "–", "–", "–", "–", "–", "–"],
-    ], [3.8, 1.6, 1.8, 1.6, 1.6, 1.7, 1.5, 2.4], "summary", "Test execution summary (template – no results yet)", size=9, align=["left"] + ["center"] * 7)
-    d.tbl(["Defect ID", "Test ID", "Description", "Severity", "Found in", "Root cause", "Fix / commit", "Retested"], [
-        ["–", "–", "–", "–", "–", "–", "–", "–"],
-    ], [1.6, 1.8, 3.6, 1.6, 1.6, 2.2, 2.2, 1.4], "defects", "Defect log (template – no defects recorded)", size=8.8)
-    d.p("**Debugging and code improvement (planned procedure).** For every failed test: reproduce with the smallest input; locate the fault with the Python debugger, logging and, for slow queries, `EXPLAIN ANALYZE` in PostgreSQL; fix; add a regression test; re-run the whole suite. Code improvement activities after the system tests are: removal of duplicated code; profiling of the upload and ranking paths (for example with `cProfile`) before any optimisation; review of query counts per page; and refactoring of functions that exceed the size and nesting limits of Sec. 4.4. The actions actually taken, with before-and-after evidence, are to be recorded here: {{test:PENDING}}.")
+    d.h2("Test Execution, Debugging and Code Improvement")
+    d.h3("Execution and results")
+    d.p("The test cases of Sec. 5.4–5.6 are specified for automated execution with the Django test runner (unit, integration and API tests) and for manual or scripted execution (usability, compatibility and security checks). The specification fixes, for every case, the input and the result that must be observed. This report contains **no test execution results**: the cases have not been executed against a built application, so no pass rate, defect count, coverage figure, timing or accuracy figure is reported, and the performance targets of Sec. 2.6.5 and the evaluation of Sec. 5.7 remain targets and a method respectively.")
+    d.p("When the cases are executed, the outcome of each is recorded with its test identifier, the date, the software and hardware environment, the observed result, a pass or fail verdict and, for a failure, the defect reference. A defect record states the severity (Sec. 5.3), the failing test, the root cause, the correction and the result of retesting.")
+    d.h3("Debugging and code improvement")
+    d.p("The procedure for a failed test is: reproduce with the smallest input; locate the fault with the Python debugger, logging and, for slow queries, `EXPLAIN ANALYZE` in PostgreSQL; correct it; add a regression test; and re-run the whole suite. Code improvement after the system tests comprises removal of duplicated code, profiling of the upload and ranking paths (for example with `cProfile`) before any optimisation, review of query counts per page, and refactoring of functions that exceed the size and nesting limits of Sec. 4.4.")

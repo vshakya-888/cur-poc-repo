@@ -88,7 +88,7 @@ END FUNCTION
     # ---------------------------------------------------- 3.5.4
     d.h3("Sentence-embedding vectorisation")
     d.p("A sentence-embedding model maps a text to a dense vector in which semantically close texts are close in angle {cite:sbert}. Sentence-BERT obtains such vectors by pooling the token outputs of a BERT-type encoder {cite:bert} that has been trained with a siamese or contrastive objective. The design uses the distilled MiniLM encoder {cite:minilm} as released in `sentence-transformers/all-MiniLM-L6-v2` {cite:allminilm}, which produces **384-dimensional** vectors – the size fixed by the approved schema `VECTOR(384)` – and runs on a CPU. Embeddings are generated with normalisation enabled so that every stored vector has unit length. The model identifier is stored in SYSTEM_CONFIG; if another model is selected, it must also produce 384-dimensional vectors, and all stored vectors must be regenerated.")
-    d.callout("info", "Pending decision.", "all-MiniLM-L6-v2 is the **candidate** model; its suitability for resume text has not been measured. The evaluation protocol of Sec. 5.7 compares it with the TF-IDF baseline before the choice is confirmed.")
+    d.p("The suitability of all-MiniLM-L6-v2 for resume text is to be confirmed by comparing it with the TF-IDF baseline in the evaluation of Sec. 5.7; until then it is the selected candidate model.")
 
     # ---------------------------------------------------- 3.5.5
     d.h3("Long documents and vector storage")

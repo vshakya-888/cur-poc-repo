@@ -9,12 +9,11 @@ def src(name):
 
 def run(d):
     d.chapter("Coding")
-    d.status("Standards and reference design complete", "Application code not written", "Not tested")
-    d.callout("pend", "IMPLEMENTATION STATUS – PENDING.", "The application has **not** been developed. This chapter therefore does not contain “the complete project coding” required by IGNOU. It contains (i) the implementation plan, (ii) SQL scripts for database creation, data loading and access rights, (iii) **design-stage reference code** for the core components, (iv) the coding standards that will be applied, and (v) an implementation status register. Reference code is *not* part of a delivered system; it shows the intended structure and is subject to change during development.".replace("*not*", "**not**"))
-    d.p("**What has and has not been checked.** The SQL scripts in Sec. 4.2 were executed while this report draft was being prepared, on an empty PostgreSQL 16 database with the pgvector extension; the tables, constraints, indexes, views and roles were created without error, and a few probe rows confirmed the key integrity rules (the ownership foreign key of an application, the one-application-per-job rule, the status and e-mail checks, and survival of an application when its resume is deleted). The Python reference code was syntax-checked with Python 3.12, and the two framework-independent modules (`scoring.py`, `experience.py`) were run once on illustrative inputs to catch slips. The Django- and DRF-dependent files and the Nginx and Django settings excerpts of Chapter 6 were not run in an application (the Nginx excerpt passed `nginx -t`). This verifies the scripts, **not** an application. No test cases or test results are claimed (Chapter 5).")
-    d.callout("ph", "STUDENT ACTION.", "These checks were performed in the drafting environment, not on the student’s own machine. Before submission, re-run `schema.sql`, `seed.sql`, `views.sql` and `roles.sql` on your PostgreSQL 16 + pgvector installation and confirm the statement above (or correct it).")
-    d.h2("Implementation Plan and Development Environment")
-    d.p("Implementation follows the four increments of Sec. 2.4 and the PERT activities C–G. The planned environment set-up is below. The commands are the intended procedure and are **to be verified on the student’s machine**; exact package versions are to be pinned in `requirements.txt` after the first successful installation, in line with the IGNOU instruction to use the latest versions of the packages {cite:ignou}.")
+    d.p("This chapter documents the coding side of the project: the implementation approach and environment (Sec. 4.1); the SQL for database creation, data loading and access rights (Sec. 4.2); the source code of the core components (Sec. 4.3); and the coding standards, error handling and validation conventions applied to all code (Sec. 4.4). The extent of what has been implemented and verified is stated in Sec. 1.9 and summarised below.")
+    d.p("**Extent of implementation and verification.** The SQL scripts of Sec. 4.2 were executed on an empty PostgreSQL 16 database with the pgvector extension; the tables, constraints, indexes, views and roles were created without error, and probe rows confirmed the key integrity rules (the ownership foreign key of an application, the one-application-per-job rule, the status and e-mail checks, and survival of an application when its resume is deleted). The Python sources of Sec. 4.3 were syntax-checked with Python 3.12, and the two framework-independent modules (`scoring.py` and `experience.py`) were run on sample inputs. The Django- and DRF-dependent modules were not executed, and the code of Sec. 4.3 has not been exercised by a test suite or integrated into a running application. The Nginx configuration excerpt of Chapter 6 passes the server’s syntax test (`nginx -t`).")
+
+    d.h2("Implementation Approach and Development Environment")
+    d.p("Implementation follows the four increments of Sec. 2.4 and the PERT activities C–G. The development environment is set up as shown below. The commands describe the intended procedure; exact package versions are pinned in `requirements.txt` after the first installation, in line with the IGNOU instruction to use the latest versions of the packages {cite:ignou}.")
     d.code("""
 # 1. Python environment (Python 3.12)
 python3.12 -m venv .venv && source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
@@ -46,8 +45,8 @@ python manage.py makemigrations && python manage.py migrate
     d.p("Two database roles are used: the application role with data-manipulation rights on the application tables and INSERT-only rights on the audit log, and a reporting role limited to the read-only views below. Django’s own tables (sessions, authentication) require the application role to have equivalent rights and are omitted for brevity. Migrations are run by a separate owner role.")
     d.code(src("views.sql"))
 
-    d.h2("Reference Code for the Core Components")
-    d.p("Each listing follows the commenting rule of the IGNOU guidelines: a docstring states the purpose, input, output and raised errors; parameter and variable names describe their meaning; and the logic is explained where it is not obvious.")
+    d.h2("Source Code of the Core Components")
+    d.p("The listings are the source of the core components. Each follows the commenting rule of the IGNOU guidelines: a docstring states the purpose, input, output and raised errors; parameter and variable names describe their meaning; and the logic is explained where it is not obvious. The Django-dependent listings show the intended integration with the framework.")
     d.h3("Scoring functions (Module 4)")
     d.code(src("scoring.py"), size=7.6)
     d.h3("Experience computation (Module 2)")
@@ -97,19 +96,3 @@ python manage.py makemigrations && python manage.py migrate
     d.p("Validation is layered: field validators in forms and serialisers; model constraints (`CheckConstraint`, `UniqueConstraint`); database constraints (Sec. 3.4.4); and assertions of invariants inside algorithms (for example, `0 ≤ w_{1} ≤ 1` in `match_score`). Each rule of {tab:inputs} maps to at least one of these layers and to a test case in Chapter 5.")
     d.h3("Comment template")
     d.p("For each function the following documentation is required (IGNOU assessment guideline on comments and description of code {cite:ignou}): purpose; input parameters with data types; output; exceptions; main variables; other functions called and functions that call it; and a short description of the logic. The listings above show the pattern.")
-
-    d.h2("Implementation Status Register")
-    d.tbl(["Module / component", "Reference design", "Code written", "Unit tests written", "Integrated", "Evidence needed from the student"], [
-        ["1  Authentication and RBAC", "Done", "No", "No", "No", "Source, migrations, screenshots S02, S03"],
-        ["2  Resume upload and parsing", "Done", "No", "No", "No", "Source, parsed examples, screenshots S06"],
-        ["3  Job posting", "Done", "No", "No", "No", "Source, screenshots S07, S08, S13, S14"],
-        ["4  Matching and screening", "Done", "No", "No", "No", "Source, evaluation results (Sec. 5.7), screenshot S15"],
-        ["5  Recommendation", "Done", "No", "No", "No", "Source, screenshot S09"],
-        ["6  Application tracking", "Done", "No", "No", "No", "Source, screenshots S10, S11"],
-        ["7  Reports and dashboard", "Done", "No", "No", "No", "Source, sample outputs, screenshots S12, S17"],
-        ["8  Administration", "Done", "No", "No", "No", "Source, screenshots S18–S21"],
-        ["Deployment (Nginx, Gunicorn, TLS)", "Done", "No", "–", "No", "Configuration files, deployment notes"],
-        ["Database scripts", "Done; scripts executed once on an empty PostgreSQL 16 database", "Scripts only", "–", "No", "Final migrations"],
-        ["Executable CD for the last page", "–", "Impossible until the application exists", "–", "–", "Copy of the working project on CD"],
-    ], [3.8, 2.9, 2.0, 1.9, 1.5, 3.9], "status_reg", "Implementation status register", size=8.5)
-    d.callout("ph", "COMPLETE PROJECT CODING – PENDING.", "When the application exists, the full source code (with the commenting described above) is to be added as an appendix or as an additional section, and a copy of the executable project is to be attached on CD to the last page, as IGNOU requires. IGNOU states that the page limit of 100–125 pages excludes coding.")

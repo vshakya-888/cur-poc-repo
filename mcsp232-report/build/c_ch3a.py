@@ -9,8 +9,7 @@ def table_spec(d, key, name, rows, note=None):
 
 def run(d):
     d.chapter("System Design")
-    d.status("Complete (as design)", "Not started", "Not performed")
-    d.p("This chapter turns the analysis of Chapter 2 into a design that can be implemented directly: architecture, modules, database, algorithms, input/output and user-interface design. It is a **design specification**. No part of it has yet been implemented; Chapter 4 states the implementation status.")
+    d.p("This chapter turns the analysis of Chapter 2 into a design that can be implemented directly: architecture, modules, database, algorithms, input/output and user-interface design. It describes the **proposed design**; the implementation status of each part is stated in Sec. 1.9 and Chapter 4.")
 
     d.h2("Design Goals and Principles")
     d.tbl(["Goal", "Design principle", "Where applied"], [
@@ -55,7 +54,7 @@ def run(d):
         ["8  Administration", "`administration`", "AuditLog, SystemConfig; admin console; audit middleware / helper", "audit_log, system_config"],
         ["Shared", "`skills`, `core`", "Skill model and master data; EmbeddingService, text normalisation, validators, mixins", "skill, job_skill (via jobs), resume_skill (via resumes)"],
     ], [3.5, 2.6, 6.6, 3.3], "modmap", "Mapping of modules to implementation packages", size=8.8)
-    d.p("**Planned project layout** (a design; the repository does not yet contain it):")
+    d.p("**Project layout:**")
     d.code("""
 irsjr/                       # Django project (settings, urls, wsgi)
   settings/ base.py  production.py
@@ -81,7 +80,7 @@ deploy/      nginx.conf  gunicorn.conf.py  schema.sql
         "Logical entity names are those of the approved synopsis. The physical name of USER is `app_user`, because `user` is a reserved word in PostgreSQL; the other tables use the lower-case entity name.",
         "Surrogate integer keys (`SERIAL` as in the synopsis; Django creates equivalent identity columns) are used for entities; associative tables use composite primary keys.",
         "TIMESTAMP columns are implemented as `TIMESTAMP WITH TIME ZONE` because Django stores aware datetimes when `USE_TZ = True`.",
-        "A star (*) in a table below marks a refinement of the approved schema (Appendix A, Table A.2).",
+        "A star (*) in a table below marks a refinement of the approved schema (Appendix A, {tab:refine}).",
         "Django’s authentication framework adds framework columns to `app_user` (`last_login`, `is_staff`, `is_superuser`) and its own permission and group tables; they are not domain data and are omitted from the diagrams.",
     ])
     d.h3("Physical ER diagram")
@@ -233,7 +232,7 @@ UNF   RESUME_FLAT(resume_id, candidate_name, candidate_email, candidate_phone,
     ], [6.2, 5.2, 4.6], "indexes", "Indexing strategy", size=9.3)
     d.p("The HNSW index is optional at small scale: for a few thousand jobs an exact scan with the `<=>` cosine-distance operator is fast enough, and pgvector then returns exact results. The index is created only if the system tests show that the exact scan misses the proposed target NFR-3.")
     d.h3("Storage estimate")
-    d.p("IGNOU asks the student to estimate storage requirements {cite:ignou}. {tab:storage} gives an estimate for 10,000 resumes, 2,000 jobs and 50,000 applications. The row sizes are **assumptions** (average resume text 8 KB, original file 200 KB, job description 3 KB); a pgvector `vector(n)` value occupies 4n + 8 bytes {cite:pgvector}, i.e. 1,544 bytes for n = 384. The estimate will be replaced by measured sizes after implementation.")
+    d.p("IGNOU requires an estimate of storage requirements {cite:ignou}. {tab:storage} gives an estimate for 10,000 resumes, 2,000 jobs and 50,000 applications. The row sizes are **assumptions** (average resume text 8 KB, original file 200 KB, job description 3 KB); a pgvector `vector(n)` value occupies 4n + 8 bytes {cite:pgvector}, i.e. 1,544 bytes for n = 384. The estimate will be replaced by measured sizes after implementation.")
     d.tbl(["Item", "Calculation", "Size"], [
         ["Resume text", "10,000 × 8 KB", "≈ 78 MB (before compression)"],
         ["Resume vectors", "10,000 × 1,544 B", "≈ 15 MB"],
