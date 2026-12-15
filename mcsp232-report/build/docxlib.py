@@ -236,6 +236,8 @@ class Doc:
         sec = self.d.add_section(WD_SECTION.NEW_PAGE)
         self._geom(sec, landscape)
         self._pgnum(sec, fmt, start)
+        for pbx in sec._sectPr.findall(qn("w:pgBorders")):
+            sec._sectPr.remove(pbx)
         if unlink:
             sec.header.is_linked_to_previous = False
             sec.footer.is_linked_to_previous = False

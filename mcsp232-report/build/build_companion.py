@@ -91,7 +91,7 @@ d.h2("A. Contents of the project report (Section VI.1)")
 rows = [
     ["A1", "Original approved Proforma and Project Proposal (VI.1(i))", "Part A, pp. A-1 to A-15", H + " original must be bound in; approved synopsis reproduced verbatim", "Student: obtain/keep the signed original; insert"],
     ["A2", "Bio-data of the guide with signature and date (VI.1(ii)); certified ID proof (Sec. II item 2)", "Part A, p. A-2", H, "Guide: sign; insert signed bio-data with certified ID copy"],
-    ["A3", "Certificate of Originality in the prescribed format (VI.1(iii), X)", "Front matter, p. i", PA + " wording exactly as prescribed; name, enrolment number, signatures and addresses to be completed by hand", "Student and guide sign and date"],
+    ["A3", "Certificate of Originality in the prescribed format (VI.1(iii), X)", "Front matter, p. i", PA + " wording exactly as prescribed; name and enrolment number filled in; addresses, dates and signatures to be completed by hand", "Student and guide sign and date"],
     ["A4", "Project documentation (VI.1(iv))", "Chapters 1–8, back matter", PA + " analysis and design complete; implementation and test evidence pending", "See remaining-items document"],
     ["A5", "CD with executable files on the last page (VI.1(v))", "Last page (placeholder)", PI + " – cannot exist before the software", "Student: burn CD; keep identical copy for viva"],
 ]
@@ -175,7 +175,7 @@ d.front("Remaining Items Before Submission")
 d.p("**Project:** " + TITLE + ". This list contains everything that this draft **cannot** supply and that must come from the student, the project guide, real implementation or real testing. Nothing in this list has been invented or pre-filled in the report.", size=10.5, align="left")
 d.h2("1. Personal information and signatures (student)")
 rows = [
-    ["P1", "Full name, enrolment number, guide’s name, year of submission (the four highlighted fields)", "Cover; certificate; declaration; acknowledgement", "Replace each highlighted field"],
+    ["P1", "Postal addresses and the guide’s designation in the handwritten lines of the Certificate of Originality; place, date and signatures", "Front matter, pp. i–ii", "Complete by hand"],
     ["P2", "Original approved proforma and the Regional Centre’s approval letter", "Part A, p. A-1", "Bind the originals at the marked position"],
     ["P3", "Signature, date and handwritten name / address block on the Certificate of Originality", "Front matter, p. i", "Wet signature; must match the guide’s signature on the proforma"],
     ["P4", "Place, date and signature on the Declaration", "Front matter, p. ii", "Sign only if every statement is true"],

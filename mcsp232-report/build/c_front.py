@@ -11,27 +11,50 @@ from docxlib import para_border
 SYN = "/home/ubuntu/.cursor/projects/agent-repos-cur-poc-repo/uploads/MCSP-232_Synopsis_875c.docx"
 TITLE = "Intelligent Resume Screening and Job Recommendation System"
 SUB = "An NLP and Machine Learning Based Web Application"
-STUDENT = "[[STUDENT FULL NAME]]"
-ENROL = "[[ENROLMENT NO.]]"
-GUIDE = "[[PROJECT GUIDE FULL NAME]]"
-YEAR = "[[YEAR OF SUBMISSION]]"
+STUDENT = "Vikrant"
+ENROL = "2451259686"
+GUIDE = "Nikhil Chavva"
+YEAR = "2026"
 
 
 def cover(d):
-    d.p("MCSP – 232", align="center", size=16, bold=True, space_after=26)
-    d.p(TITLE.upper(), align="center", size=24, bold=True, color=__import__("docx").shared.RGBColor(0x1F, 0x38, 0x64), space_after=8)
-    d.p(SUB, align="center", size=15, italic=True, space_after=34)
-    d.p("by", align="center", size=13, space_after=14)
-    d.p(STUDENT, align="center", size=15, bold=True, space_after=2)
-    d.p("Enrolment No: " + ENROL, align="center", size=13, space_after=26)
-    d.p("Under Guidance of", align="center", size=13, space_after=14)
-    d.p(GUIDE, align="center", size=15, bold=True, space_after=34)
-    d.p("Submitted to the School of Computer and Information Sciences, IGNOU in partial fulfilment of the requirements for the award of the degree", align="center", size=12.5, space_after=16)
-    d.p("Master of Computer Applications (MCA)", align="center", size=17, bold=True, space_after=8)
-    d.p("Programme Code: MCA_NEW", align="center", size=12, space_after=24)
-    d.p(YEAR, align="center", size=14, bold=True, space_after=26)
-    d.p("Indira Gandhi National Open University", align="center", size=15, bold=True, space_after=2)
-    d.p("Maidan Garhi, New Delhi – 110068", align="center", size=13, space_after=0)
+    """Front page in the layout of Section XI (Sample Cover Page) of the IGNOU MCSP-232 guidelines."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docxlib import insert_ordered, SECTPR_ORDER
+    sec = d.d.sections[0]
+    pb = OxmlElement("w:pgBorders"); pb.set(qn("w:offsetFrom"), "page")
+    for side in ("top", "left", "bottom", "right"):
+        e = OxmlElement("w:" + side)
+        e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "12"); e.set(qn("w:space"), "24"); e.set(qn("w:color"), "000000")
+        pb.append(e)
+    insert_ordered(sec._sectPr, pb, SECTPR_ORDER)
+    A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+
+    def centred(text, size, bold=True, after=6, before=0):
+        p = d.p(text, align="center", size=size, bold=bold, space_after=after)
+        p.paragraph_format.space_before = Pt(before)
+        return p
+
+    p = d.d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(30); p.paragraph_format.space_after = Pt(46)
+    p.add_run().add_picture(os.path.join(A, "ignou_wordmark.png"), width=Cm(13.5))
+    centred("MCSP - 232", 14, after=18)
+    centred(TITLE.upper(), 17, after=22)
+    centred("by", 14, after=18)
+    centred(STUDENT, 14, after=2)
+    centred("Enrolment No: " + ENROL, 14, after=30)
+    centred("Under Guidance", 14, after=2)
+    centred("of", 14, after=2)
+    centred(GUIDE, 14, after=36)
+    centred("Submitted to the School of Computer and Information Sciences, IGNOU in partial fulfilment of the requirements for the award of the degree", 13, after=22)
+    centred("Master of Computer Applications (MCA)", 16, after=22)
+    centred(YEAR, 14, after=40)
+    p = d.d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after = Pt(6)
+    p.add_run().add_picture(os.path.join(A, "ignou_logo.png"), width=Cm(3.0))
+    centred("Indira Gandhi National Open University", 16, after=2)
+    centred("Maidan Garhi", 15, after=2)
+    centred("New Delhi – 110068", 15, after=0)
 
 
 # ------------------------------------------------------------------ Part A
@@ -123,7 +146,7 @@ def synopsis(d):
 # ------------------------------------------------------------------ Part B
 def certificate(d):
     d.front("Certificate of Originality")
-    d.p("This is to certify that the project report titled **" + TITLE + "** submitted to Indira Gandhi National Open University in partial fulfilment of the requirement for the award of the degree of **MASTER OF COMPUTER APPLICATIONS**, is an authentic and original work carried out by Mr. / Ms. " + STUDENT + " with Enrolment No. " + ENROL + " under my guidance.", size=12.5)
+    d.p("This is to certify that the project report titled **" + TITLE + "** submitted to Indira Gandhi National Open University in partial fulfilment of the requirement for the award of the degree of **MASTER OF COMPUTER APPLICATIONS**, is an authentic and original work carried out by Mr. " + STUDENT + " with Enrolment No. " + ENROL + " under my guidance.", size=12.5)
     d.p("The matter embodied in this project is genuine work done by the student and has not been submitted whether to this University or to any other University / Institute for the fulfilment of the requirements of any course of study.", size=12.5, space_after=30)
     t = d.d.add_table(rows=1, cols=2)
     t.autofit = False
